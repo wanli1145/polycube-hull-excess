@@ -1,7 +1,7 @@
 # Convex-hull excess and the missing cells of a polycube
 
 **Research draft · 14 December 2026 · open for independent verification.**
-This is a proposed proof with a small exact computational check. It has not been peer reviewed or submitted to a journal. No claim of priority is made.
+The papers below present proposed proofs and separate exact computational checks. It has not been peer reviewed or submitted to a journal. No claim of priority is made.
 
 ## Questions and results
 
@@ -14,7 +14,7 @@ $$D=\operatorname{vol}(\operatorname{conv} P)-n,\qquad H=\operatorname{vol}(B)-n
 3. **Counting.** At fixed excess and dimension, translation classes have a [rational generating series](SPECTRA.md) in the side lengths and the number of missing cells.
 4. **Reduction.** For arbitrary fixed $D$, deleting repeated full layers reduces the problem to boxes of side lengths at most $2\lfloor 2D\rfloor+1$, preserving $H,D$ but possibly changing $n$. The check for $m=10$ needs only lengths 2 and 3. The extension to $m=11,13$ uses lengths 2 through 4.
 
-A [direct proof for $m=10$](DIRECT.md) avoids the computer search. It treats a shortened layer and a missing corner in the same layer separately from the case of two different layers.
+The paper **Three small convex-hull excesses of polycubes** gives geometric proofs for all three values without a computer search. Read the [14-page PDF](paper/direct.pdf), [LaTeX source](paper/direct.tex) or [web text](DIRECT.md). In the stated size ranges the proposed lists of possible numbers of missing cells are $\{2\}$ for $m=10$, $\{2,3,4\}$ for $m=11$ and $\{4,5\}$ for $m=13$. Here are the [precise size conditions](SPECTRA.md#2-application-in-dimension-three).
 
 ## Sharp bounds at corners
 
@@ -58,7 +58,10 @@ The extension has a separate search with different filters. It retains 580 label
 ~~~sh
 c++ -std=c++17 -O2 checks/corners.cpp -o /tmp/polycube-corners
 /tmp/polycube-corners | python3 -B checks/compare.py
+/tmp/polycube-corners | python3 -B checks/structure.py
 ~~~
+
+For the 208 labelled target cores in that search, the structural test checks the missing-cell counts and the four-hole domino conclusion at 1,584 instances including expansions. It uses zero to four additional copies in each allowed direction. These examples do not replace the general argument.
 
 ## Provenance
 

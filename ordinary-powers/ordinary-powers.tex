@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{lake}{HTML}{00675E}
+\definecolor{ink}{HTML}{163049}
+\hypersetup{colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\textwidth}{478pt}\setlength{\textheight}{658pt}
+\setlength{\oddsidemargin}{-4pt}\setlength{\topmargin}{-2pt}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{lake}#1}\par\nobreak}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\ms}[2]{\href{https://arxiv.org/pdf/2508.19893v2\#page=#1}{#2}}
+\newcommand{\hsv}[2]{\href{https://arxiv.org/pdf/1711.06951v2\#page=#1}{#2}}
+\newcommand{\sums}{\sum_{i<j}}
+\newcommand{\p}{\phantom{0}}
+\pagestyle{empty}\raggedbottom
+\begin{document}
+\linespread{1.026}\selectfont
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\ttl{Coordinate projections and ordinary powers\\[3pt]of monomial ideals}
+{\small\color{lake}\textbf{Research preprint}\quad 15 December 2026 \qquad Version 0.2.0}
+\medskip
+
+\textbf{Abstract.} In a formal power series ring over a field we bound the colength of every ordinary power of a monomial ideal of finite positive colength by an alternating sum of coordinate section lengths of the original ideal. A cyclic distribution of exponents gives an upper bound with positive individual column weights. Equality at any single exponent greater than one forces the column heights to form a convex sequence in total degree. Taking leading terms recovers the multiplicity inequality in Conjecture 7.3.1 of Ma and Smirnov. A composition law for the distribution operators transfers strictness to the limit.
+
+\hd{From multiplicity to the Hilbert--Samuel function}
+Let $I$ be such an ideal in $R=K[[x_0,\ldots,x_{d-1}]]$. The multiplicity is the limit of $d!\,\ell(R/I^m)/m^d$. An upper bound for this limit leaves the individual values of the length function undetermined. We ask what the same coordinate sections control at each positive integer $m$. Throughout, one variable, denoted by $x_0$, is retained in every section.
+
+For example, in dimension four write $L_J=\ell(R/(I+(x_i:i\in J)))$ for $J\subseteq\{1,2,3\}$. Our estimate for the square is
+\[
+ \ell(R/I^2)\le 16L_\varnothing-4\sum_i L_{\{i\}}
+                 +\tfrac13\sum_{i<j}L_{\{i,j\}}.\tag{1}
+\]
+The corresponding leading-term inequality, obtained by using all powers, is
+\[
+ e(I)\le 24L_\varnothing-12\sum_i L_{\{i\}}
+        +\tfrac{14}3\sum_{i<j}L_{\{i,j\}}-L_{\{1,2,3\}} .
+\]
+All sums here are unaveraged. The example on page 4 attains both bounds with a column profile having two different nonzero slopes.
+
+\hd{Relation to earlier work}
+\begingroup\raggedright We refer to L.~Ma and I.~Smirnov, \emph{Lech--Mumford constant and stability of local rings} (\href{https://arxiv.org/abs/2508.19893v2}{arXiv:2508.19893v2}), as MS. Their \ms{94}{Conjecture 7.3.1} concerns the leading term, with their parameter equal to our $d-1$. See \ms{81}{Corollary 6.1.5} and \ms{88}{Theorem 7.1.2} for dimensions two and three. The product-length estimate in the proof of \ms{88}{Lemma 7.1.1} gives the two-dimensional square case by setting the two ideals equal.\par\endgroup
+
+The argument below is a discrete counterpart of the rounding in our \href{https://github.com/wanli1145/polycube-hull-excess/releases/tag/corner-cuts-v0.1.0}{earlier working draft}. It handles the actual product of monomial ideals, including ideals with missing lattice points inside the Newton polyhedron. It needs no integral closure assumption.
+
+\newpage
+\ttl{A projection bound for every ordinary power}
+Use $\NN=\{0,1,\ldots\}$. Let $R=K[[x_0,\ldots,x_p]]$, $d=p+1$, with $K$ a field. Let $\mm$ be the maximal ideal and $I$ a monomial ideal of finite positive colength. Retain $x_0$, write $x^z=\prod_{i=1}^p x_i^{z_i}$, and put
+\[
+ g(z)=\min\{b:x_0^b x^z\in I\},\quad
+ L_J=\ell(R/(I+(x_i:i\in J))),\quad
+ A_k=\av_{\substack{J\subseteq\{1,\ldots,p\}\\|J|=d-k}} L_J .
+\]
+\textbf{Proposition.} For every positive integer $m$ one has
+\[
+ \boxed{\displaystyle
+ \ell(R/I^m)\le\sum_{k=1}^d c_{d,k}(m) A_k,\qquad
+ c_{d,k}(m)=[X^d]\big(1-(1-X)^m\big)^k.} \tag{2}
+\]
+For $p\ge1$ and any single $m\ge2$, equality holds precisely when $g(z)=h(|z|)$ for an eventually zero sequence with nondecreasing first differences. Here $h$ takes nonnegative integer values and $|z|=\sum z_i$. Equality always holds for $m=1$ or $d=1$.
+
+\hd{Distribution among the factors}
+Fix an order of the $p$ coordinates. For $u\in\NN^p$ write $u_i$ copies of letter $i$ consecutively in that order. Give the letters in positions $0,1,\ldots$ cyclically to $m$ slots, and let $v_b$ count the letters received by slot $b$. Define $D_m g(u)=\sum_{b=0}^{m-1}g(v_b)$. The height $H_m(u)$ of $I^m$ is the minimum of this sum over all $m$-tuples of vectors summing to $u$. Indeed, any excess exponent in a dividing product can be assigned to one factor by upward closure. Hence $H_m\le D_m g$.
+
+Write $u=mq+r$ coordinatewise, $0\le r_i<m$. Each $v_b=q+\delta_b(r)$ with entries of $\delta_b$ in $\{0,1\}$. For fixed $r,b$ a given $z$ occurs exactly when $z\ge\delta_b(r)$, with a unique $q$. Indeed, each full block of $m$ letters contributes once to every slot and leaves the starting position modulo $m$ unchanged. Thus in $\sum_u D_mg(u)$ the coefficient of $g(z)$ depends only on its zero set and is positive by $r=0$. All sums are finite since $g$ has finite support.
+
+\hd{Identifying the coefficients}
+Average over coordinate orders. Each weight now depends only on the number $s$ of zeros. The coefficient of $g(z)$ in $A_{d-j}$ is $\binom{s}{j}/\binom pj$. These functions form a triangular basis. To determine the resulting linear combination, test $I=\mm^N$ for all $N\ge1$. Its height is $(N-|z|)_+$, and slot totals differ by at most one, so $D_mg(u)=(mN-|u|)_+=H_m(u)$. Then $A_k=\binom{N+k-1}k$, polynomials of distinct degrees. With $Y=1-(1-X)^m$,
+\[
+ \sum_{k=1}^d [X^d]Y^k\binom{N+k-1}k
+ =[X^d](1-Y)^{-N}=\binom{mN+d-1}d .
+\]
+Uniqueness proves (2). The argument uses ordinary powers throughout.
+
+\hd{An allocation with three factors}
+Take $u=(5,2,1)$ in the displayed coordinate order. The word is $11111223$.
+The slots receive $(2,1,0)$, $(2,0,1)$ and $(1,1,0)$. Their sums are $3,3,2$.
+Restarting the cycle at each new letter would destroy this balancing property.
+
+
+\newpage
+\ttl{Equality at a finite power and at the limit}
+\hd{Two exchanges suffice}
+Suppose equality holds in (2) for one $m\ge2$. Every order and every $u$ then has $H_m(u)=D_mg(u)$ because all errors are nonnegative. At $u=mz$, replace two copies of $z$ by $z-e_i,z+e_i$ when $z_i>0$. Minimality gives coordinatewise convexity. At $u=m(q+e_i)+e_j$ with $i\ne j$, replace the pair $q+e_i,q+e_i+e_j$ by $q+2e_i,q+e_j$. Thus for $D(q)=g(q+e_i)-g(q+e_j)$,
+\[
+ D(q)\le D(q+e_i),\qquad D(q)\ge D(q+e_j),
+\]
+the second by interchanging $i,j$. Each ray eventually has $D=0$. Hence $D$ vanishes. Unit transfers connect all vectors of the same total, and the resulting one-variable sequence is convex. For $p=1$ the first exchange suffices.
+
+Conversely, if $g(z)=h(|z|)$ with $h$ convex, moving a unit of total degree from a larger slot to a smaller one when they differ by at least two never increases the cost. The cyclic allocation already has balanced totals, proving equality for all $m$.
+
+\hd{Recovering the multiplicity bound}
+Since $c_{d,k}(m)=\sum_{j=0}^k(-1)^{d+j}\binom kj\binom{mj}d$, its leading coefficient is $(-1)^{d-k}k!S(d,k)/d!$, where $S$ denotes the Stirling numbers of the second kind. Multiplying (2) by $d!/m^d$ and letting $m$ grow proves \ms{94}{MS Conjecture 7.3.1},
+\[
+ e(I)\ \le\ \sum_{k=1}^d(-1)^{d-k}k!\,S(d,k) A_k .\tag{3}
+\]
+
+\hd{Why strictness survives the limit}
+Keep one coordinate order fixed. The operators obey $D_b D_a=D_{ab}$. A subsequence obtained by reading every $b$-th letter is still ordered. Reading every $a$-th letter of that subsequence gives exactly one class modulo $ab$.
+
+For a finitely supported function $f$ we use the same linear operator $D_b$ as on page 2. For any fixed $z$, the coefficient of $f(z)$ in $\sum_uD_bf(u)$ is at least
+\[
+ \sum_{\substack{r\in\NN^p\\ |r|<b}}(b-|r|)
+ =\binom{b+d-1}d\ge b^d/d!.
+\]
+Indeed at $u=bz+r$ at least $b-|r|$ slots receive no extra letter. If the height fails the stated criterion, one of the two exchanges at $a=2$ saves at least one unit, at a column $z$ independent of the order. In both exchanges the remainder is either zero or a single unit vector, so the unordered pair used is the same for every order. Therefore
+\[
+ \sum_u D_{2b}g(u)-\ell(R/I^{2b})
+ \ \ge\ \sum_u D_b(D_2g-H_2)(u)\ \ge\ b^d/d!.
+\]
+Here $H_{2b}\le D_bH_2$ by applying the construction to $I^2$. Average over orders, multiply by $d!/(2b)^d$ and pass to the limit. The gap in (3) is at least $2^{-d}$ in this case. This proves necessity in (3). Sufficiency follows from equality at every finite power.
+
+\newpage
+\ttl{A four-dimensional test with two slopes}
+Take $\mathfrak n=(x_1,x_2,x_3)$ and $I=(x_0^{21},x_0\mathfrak n,\mathfrak n^2)$. For $s=|z|$ the column height is $(2-s)_++19(1-s)_+$. The Newton lower boundary is the same piecewise linear function on the orthant. Its graph is obtained by interpolating the height at the origin and the two coordinate simplices at levels $s=1,2$. Integrating the two summands gives $e(I)=2^4+19=35$, since a hinge $(q-s)_+$ contributes $q^4$ to normalized volume. Here we use the monomial volume formula. To recall its proof, if $P$ is the Newton polyhedron and $r$ monomials generate the ideal, the exponent set of its $m$-th power contains $(m+r)P\cap\NN^d$ and lies in $mP$. For the first inclusion round down the coefficients of a combination of generators of total weight $m+r$. Counting the complements and passing to Riemann sums gives the formula.
+
+\hd{Where a slice loses information}
+The section means retaining $x_0$ are $(A_4,A_3,A_2,A_1)=(24,23,22,21)$. Slicing along any other axis gives three-variable layer multiplicities $27,1,0,\ldots$ by the same volume calculation. Writing $a=3$ and $b=1$ for their nonzero cube roots, the Minkowski step uses $a^3+a^2b+ab^2+b^3+b^3$. Replacing mixed terms by weighted arithmetic means gives $2a^3+4b^3$. The numerical bounds are
+\[
+\begin{array}{lrl}
+ \text{MS Theorem 6.1.3} &24A_4-36A_3+18A_2-3A_1&=81\ \text{(strict)},\\
+ \text{one trapezoid step and MS Theorem 7.1.2} &2\cdot27+4\cdot1&=58,\\
+ \text{mixed terms bounded by Minkowski} &27+9+3+1+1&=41,\\
+ \text{fixed-height projection (3)} &24A_4-36A_3+14A_2-A_1&=35 .
+\end{array}
+\]
+For the square, (2) gives $16A_4-12A_3+A_2=130$. Directly the heights of $I^2$ are $42,22,2,1$ at degrees $0,1,2,3$, with $1,3,6,10$ columns respectively, so the length is $130$. These comparisons concern the specified estimates. Replacing mixed terms by their geometric means can lose information.
+
+To see this exactly, let $A,B$ be the first two layer ideals. Here $B$ is the maximal ideal and $AB$ has heights $22,2,1,0$ at degrees $0,1,2,3$. The height is $(3-s)_++19(1-s)_+$, hence $e(AB)=3^3+19=46$ in three variables. By the mixed multiplicity expansion of $e(AB)$, the sum of the four mixed terms in \ms{19}{MS Proposition 2.1.12} for this pair is
+\[
+ \frac{2e(A)+2e(B)+e(AB)}3=\frac{54+2+46}3=34 .
+\]
+The last pair contributes $1$. The unrelaxed mixed estimate therefore also gives $35$ here. This example isolates precisely the loss at the Minkowski step.
+
+
+\hd{Verification and disclosure}
+The \href{https://github.com/wanli1145/polycube-hull-excess/tree/43671591c581a56654b03520125b02cf80062896/formal}{earlier Lean development} covers the multiplicity inequality by a different route. The finite-power result and the equality arguments here are paper proofs. The accompanying Python script checks small ideals by testing ordinary products directly. Independent human review and a full literature comparison are pending. No claim of priority is made.
+
+The project organizer selected the questions and directed parallel review. OpenAI Codex and its agents developed the discrete argument, drafted the note and wrote the checks. Qoder was also used for mathematical exploration in this project.
+
+\end{document}

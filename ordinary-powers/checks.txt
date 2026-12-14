@@ -1,0 +1,10 @@
+Calibration for 1200 (d,m,q) triples and 78 leading coefficients passed.
+d=4, m=2 coefficients on face averages = [16, -12, 1, 0]
+d=1, box side=5, powers 2..5: 5 ideals, 5 with equality
+d=2, box side=5, powers 2..4: 251 ideals, 18 with equality
+d=3, box side=3, powers 2..3: 979 ideals, 6 with equality
+d=4, box side=2, powers 2..3: 167 ideals, 3 with equality
+d=5, box side=2, powers 2..2: 7580 ideals, 3 with equality
+Two-face example: multiplicity 35, successive upper bounds 81 (strict), 58, 41, 35. Square length 130.
+12480 cyclic composition tests passed.
+Scalar polynomials, square identities and exact mixed pair checked.

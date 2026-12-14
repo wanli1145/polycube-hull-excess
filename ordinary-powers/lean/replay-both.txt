@@ -1,0 +1,20 @@
+modules FinitePowers EqualityPower
+theorems Ordinary.ordinary_powers_explicit Ordinary.ordinary_powers_equality
+leanexport sha256 f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897
+lean4lean sha256 5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea
+FinitePowers.lean sha256 8bb9c26c95b61cf63fd33052a1365788506556db28a51512b8585ff7a0921903
+FinitePowers.olean sha256 90e2d161052eeb1ac16ec020649ac1883a40873e087778170ad03d5ff29130ea
+EqualityPower.lean sha256 d7d9f39f7addb7f9b060504813237a1da716484e5e92b10d59960d4a043ecf2c
+EqualityPower.olean sha256 f61bb36043295c9aff176977f211d2c331da45e6a6621a5c0f5d5699912ce83f
+leanexport exit 0 seconds 14.3
+metadata {"exporter": {"name": "lean4export", "version": "3.1.0"}, "format": {"version": "3.1.0"}, "lean": {"githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9", "version": "4.36.0"}}
+export bytes 159150577 sha256 a817d24eb6cb70cf16647421de5fd0716df1fd8dfa48871506b9df78b21148c2
+lean4lean exit 0 seconds 36.4
+lean4lean.log sha256 3a058d9c65cba2d8fd4d05fb8a523ac0b83cb0c572aaf105669de1828b8cea2f
+448 adding axiomDecl Classical.choice
+451 adding axiomDecl propext
+501 adding axiomDecl Quot.sound
+27121 adding thmDecl Ordinary.ordinary_powers_explicit
+27322 adding thmDecl Ordinary.ordinary_powers_equality
+checked 27322 declarations
+PASS 2 target theorem(s) checked with their dependencies

@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{lake}{HTML}{00675E}
+\definecolor{ink}{HTML}{163049}
+\hypersetup{colorlinks=true,urlcolor=lake,linkcolor=lake}
+\setlength{\textwidth}{478pt}\setlength{\textheight}{658pt}
+\setlength{\oddsidemargin}{-4pt}\setlength{\topmargin}{-2pt}
+\setlength{\headheight}{0pt}\setlength{\headsep}{0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\newcommand{\ttl}[1]{{\LARGE\bfseries\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\hd}[1]{\par\smallskip{\bfseries\color{lake}#1}\par\nobreak}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\ms}[2]{\href{https://arxiv.org/pdf/2508.19893v2\#page=#1}{#2}}
+\newcommand{\hsv}[2]{\href{https://arxiv.org/pdf/1711.06951v2\#page=#1}{#2}}
+\newcommand{\sums}{\sum_{i<j}}
+\newcommand{\p}{\phantom{0}}
+\pagestyle{empty}\raggedbottom
+\begin{document}
+\linespread{1.026}\selectfont
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\newcommand{\len}{\ell}
+\newcommand{\co}{[t^{2m-1}]}
+\newcommand{\posts}{\href{https://github.com/wanli1145/polycube-hull-excess/releases/tag/corner-cuts-v0.2.0}{ordinary-powers note}}
+\ttl{Sharp gaps for monomial ideals and\\[2pt]bounds for products in regular local rings}
+{\small\color{lake}\textbf{Research supplement}\quad 15 December 2026 \qquad Version 0.3.0}
+\medskip
+
+For a fixed coordinate projection bound, how close can an ideal come to equality without attaining it? We compute the least positive gap for each power and for multiplicity. We also extend the finite bound to products of arbitrary primary ideals in regular local rings of dimension at most four. A separate scalar consequence applies in every dimension.
+
+\hd{Notation and the input inequality}
+Let $(R,\mm)$ be a Noetherian regular local ring of dimension $d=p+1$ with regular parameters $x_0,\ldots,x_p$. All ideals under consideration are proper and $\mm$-primary. Set $[p]=\{1,\ldots,p\}$. For $J\subseteq[p]$ put
+\[
+ L_J(I)=\len(R/(I+(x_i:i\in J))),\qquad
+ A_k(I)=\av_{|J|=d-k}L_J(I).
+\]
+In particular $x_0$ is always retained. Write $L_I(m)=\len(R/I^m)$ and
+\[
+ F_m(I)=\sum_{k=1}^d c_{d,k}(m) A_k(I),\quad
+ c_{d,k}(m)=[X^d](1-(1-X)^m)^k,\qquad
+ F_\infty(I)=\lim_{m\to\infty}\frac{d!F_m(I)}{m^d}.
+\]
+The \posts{} proves $L_I(m)\le F_m(I)$ for monomial ideals in $K[[x_0,\ldots,x_p]]$ over any field. Its multiplicity limit is \ms{94}{Ma--Smirnov, Conjecture 7.3.1}. Use $\Delta_m=F_m(I)-L_I(m)$ and $\Delta_\infty=F_\infty(I)-e(I)$.
+
+\hd{Theorem A. Exact positive gaps in the monomial case}
+In the power series setting just specified, let $d,m\ge2$. If equality fails at any exponent greater than one, the following bounds hold simultaneously. In dimension two,
+\[
+ \Delta_m\ge\binom m2,\qquad \Delta_\infty\ge1.
+\]
+For $p=d-1\ge2$, put $B(t)=(1-t)^{-2}(1-t^2)^{-p}$. Then
+\[
+ \boxed{\ \Delta_m\ge \co B(t)\left(\frac{(1+t)^p-1}{p}-t\right),\qquad
+ \Delta_\infty\ge\frac{2^d-2}{d-1}-2.\ }
+\]
+For clarity, $F_\infty$ is the sum of $(-1)^{d-k}k!\,S(d,k) A_k$ over $k=1,\ldots,d$, with $S(d,k)$ the Stirling numbers of the second kind. The equalities excluded here are exactly those with a column height depending only on total degree and having nondecreasing first differences. The two types of failure, variation within a layer and failure of convexity across layers, require different arguments.
+
+Both bounds are attained by a single ideal in each dimension, for all $m$ at once. For example, the least positive gaps for the square and for multiplicity in dimension four are $7/3$ and $8/3$ respectively.
+
+\newpage
+\ttl{A loss at the last asymmetric degree}
+
+Write $g(z)=\min\{a:x_0^a x^z\in I\}$ for $z\in\NN^p$, where $x^z$ uses only the other variables and $|z|=\sum z_i$. The actual height $H_m(u)$ is the minimum of $\sum_b g(v_b)$ over $m$ vectors summing to $u$. For a fixed order, distribute $u_i$ copies of each letter $i$ in consecutive blocks cyclically among $m$ slots. Let $D_mg(u)$ be the sum for that allocation. By the counting identity on page 2 of the \posts{},
+\[
+ \Delta_m=\mathbb E_{\rm order}\sum_u(D_mg(u)-H_m(u)).
+\]
+All summands are nonnegative and the sums have finite support. Each block of $m$ letters gives one to every slot. At $u=mq+v$ the slot vectors are therefore $q$ plus the cyclic allocation of $v$. We will modify just these allocations for a fixed $q$ and $|v|\le2m$.
+
+\hd{The nonradial case}
+Suppose $g$ varies on a layer of fixed total degree. Choose the largest such degree $R$ and two neighboring points on it with unequal heights. They exist by finite support and connectivity under unit transfers. Thus for some $|q|=R-1$, the values $a_i=g(q+e_i)$ differ, while all $g(q+e_i+e_j)$, including $i=j$, are equal.
+
+For $m\le |v|\le 2m$, the extra letters occupy $2m-|v|$ singletons and $|v|-m$ pairs. Reassign the cheapest letters to singleton slots, pairing the rest arbitrarily. For each positive integer level $h$, let $U=\{i:a_i\ge h\}$, $s=|U|$. This reassignment simultaneously minimizes the number of singleton letters in $U$ at every level. Costs are sums of these counts plus the common cost of the pairs. Retain just one level with $1\le s<p$.
+
+\hd{Counting the saving}
+For all $v$, the new singleton count in $U$, extended by the unchanged count below $m$ and by zero above $2m$, is
+\[
+ P_s(v)-P_0(v),\qquad
+ P_s(v)=\left(2m-|v|-\sum_{i\notin U}v_i\right)_+,\quad P_0(v)=2(m-|v|)_+ .
+\]
+Indeed below $m$ this difference counts all letters in $U$. Summing $P_s$ gives $\co B(t)(1+t)^s$ by the geometric series with costs one and two and the factor $(1-t)^{-2}$ for the positive part. Taking $s=p$ counts all singletons after subtraction. The original count from $U$, summed over $v$ and averaged over orders, is $s/p$ of that total by symmetry. Thus
+\[
+ \Delta_m\ge \co B(t)\left(\frac{s}{p}((1+t)^p-1)-((1+t)^s-1)\right).
+\]
+For every $r\ge2$ the coefficient inside parentheses is concave in integer $s$ by Pascal's identity. Its endpoint values at $1,p-1$ are $\binom pr/p$ and $(r-1)\binom pr/p$. Nonnegativity of $B$ gives the finite bound in Theorem A for $p\ge2$.
+
+\newpage
+\ttl{Radial profiles and extremizers}
+
+\hd{A radial failure of convexity}
+Suppose $g(z)=h(|z|)$. If the forward differences of $h$ are nondecreasing, the balanced totals minimize cost, so there is equality throughout. Otherwise take $k\ge1$ with $2h(k)-h(k-1)-h(k+1)\ge1$ and fix $|q|=k-1$. For $u=mq+v$ as before, group two singleton letters into a pair and an empty slot as often as possible. Each operation saves at least one.
+
+There are $S(v)=P_p(v)-P_0(v)$ singleton slots for $|v|\le2m$. Set $S(v)=0$ outside this range. For $p=1$, summing $\lfloor S(v)/2\rfloor$ along $0,1,\ldots,m,\ldots,1,0$ gives $\binom m2$, since the sum before division is $m^2$ and exactly $m$ entries are odd. In general $S(v)$ is odd precisely at odd $|v|<2m$, whose count is $\co (1-t)^{-p}(1-t^2)^{-1}$. Hence the saving is at least
+\[
+ \sum_v\lfloor S(v)/2\rfloor=\co B(t)\left(t(1+t)^{p-1}-\tfrac12\right).
+\]
+At odd degrees $B/2$ can be replaced by $Bt/(1+t)^2$, since their difference is $(1+t^2)/(2(1-t^2)^{p+2})$. Subtracting the proposed lower bound for $p\ge2$ now leaves the coefficient of
+\[
+ B(t)\sum_{r=2}^p\frac{r-1}{p}\binom pr t^r+\frac{t^2(2+t)}{(1-t^2)^{p+2}},
+\]
+which is nonnegative.
+
+\hd{Passing to the limit}
+For any polynomial $Q$, the limit of $d!\co B(t)Q(t)/m^d$ is $2Q(1)$. Indeed the pole at $1$ has order at most $p+2=d+1$ with top coefficient $2^{-p}Q(1)$ in powers of $(1-t)^{-1}$. The pole at $-1$ has order at most $p$. Partial fractions give the assertion. The polynomial in Theorem A has zero terms of degrees zero and one and positive coefficient of degree two for $p\ge2$. In particular the finite lower bound is positive at every $m\ge2$. This proves the stated multiplicity bounds, using $d!\,L_I(m)/m^d\to e(I)$.
+
+\hd{Sharpness}
+For $p=1$ take $I=(x_0,x_1^2)$. The maximum number of slots with two or more letters is $\min(m,\lfloor v/2\rfloor)$, attaining the radial saving exactly. For $p\ge2$ take
+\[
+ I=(x_0^4,x_0^2x_1,x_0x_2,\ldots,x_0x_p,(x_1,\ldots,x_p)^2).
+\]
+An empty slot costs 4, singleton costs are $2,1,\ldots,1$, and larger slots cost zero. Moving a letter from a slot of size at least two to an empty slot never increases cost. Once no such move remains, fill singleton slots from slots of size at least three whenever possible. Thus an optimum is balanced for $|v|\le2m$ and costs zero above. Only the level $U=\{1\}$ can save anything on page 2, and the reassignment there is optimal. This proves simultaneous sharpness.
+
+For instance, in dimension four the four section means in increasing dimension are $4,16/3,20/3,8$. Thus $F_2=16\cdot8-12\cdot(20/3)+16/3=160/3$. The product length is 51, giving $\Delta_2=7/3$. Similarly $F_\infty=68/3$ and $e(I)=20$.
+\newpage
+\ttl{Products of different primary ideals}
+\hd{Theorem B. Products and fixed sections}
+For $m\ge1$ and ideals $I_1,\ldots,I_m$ as on page 1,
+\[
+ \boxed{\quad\len(R/I_1\cdots I_m)\le \frac1m\sum_{b=1}^m F_m(I_b).\quad}
+\]
+This holds for monomial ideals in a power series ring over any field in every dimension. For arbitrary ideals in a regular local ring it holds in the following ranges, without a hypothesis on the characteristic or residue field.
+\[
+\begin{array}{c|cccc}
+ d&1\text{ through }4&5&6&7\\ \hline
+ m&\text{all}&1\text{ through }7&1\text{ through }3&1,2
+\end{array}
+\]
+In particular, setting the factors equal and taking leading terms proves $e(I)\le F_\infty(I)$ for arbitrary ideals in dimension four. All sections use the given parameters.
+
+\hd{Monomial factors}
+In the notation of page 2, let the factors have heights $g_b$. For each column take the cyclic allocation and assign its slots to the factors by a uniformly random bijection. Every such assignment is feasible in the product. The expected cost is $m^{-1}\sum_b D_mg_b(u)$. Summing and averaging over orders proves the formula.
+
+If $m,d\ge2$, equality forces all assignments at every column to be optimal. At $u=mq+e_i$, exchanging the factor that receives the extra letter shows that $g_b(q+e_i)-g_b(q)$ is independent of $b$. All heights have finite support, so all factors coincide. Conversely, for identical factors equality holds exactly for a convex profile in total degree, by the \posts{}.
+
+\hd{An ordered sequence of parameter filtrations}
+Filter first by $x_1$, then in $R/(x_1)$ by $x_2$, and so on, ending with $x_0$. By \href{https://stacks.math.columbia.edu/tag/00NN}{Stacks, Section 10.106}, each successive ring is a regular local domain. A nonzero element has finite order in the first parameter. Divide out that power and reduce modulo the parameter, then repeat. The resulting exponent tuple is additive on products and the tuple of a nonzero sum is at least the lexicographic minimum. These facts follow at each step by taking leading coefficients in the domain. The tuple of $x_i$ is the corresponding unit vector. Write $M(I)$ for the ideal of monomials with tuples arising from nonzero elements of $I$, in the power series ring over the residue field. It respects inclusion, and $\prod_b M(I_b)\subseteq M(\prod_b I_b)$.
+
+This construction preserves colength. Indeed the layer of index $n$ in the first filtration of $R/I$ is $R/((I:x_1^n)+(x_1))$. The coefficient ideal in $R/(x_1)$ consists of zero and the leading coefficients of elements of $I$ of order $n$ in $x_1$. Iterating on these coefficient ideals and summing layer lengths proves the assertion. Only finitely many layers contribute.
+
+\newpage
+\ttl{Controlling the signs of section errors}
+
+Write $M=M(I)$ and $\delta_J=L_J(M)-L_J(I)$, using the corresponding formal variables in the monomial ring. The inclusion of $M$ plus the killed variables in the initial ideal of the sum gives $\delta_J\ge0$. Killing a prefix of the filtration takes successive zeroth layers, so $\delta_{[p]}=0$. The following estimate holds for every $J$.
+\[
+                     \delta_J\le\sum_{i\in J}\delta_{\{i\}}.                 \tag{4}
+\]
+In $R/I$ write $E_i=x_i(R/I)$ and let $B_i$ be the standard monomials for $M$ divisible by the variable corresponding to $x_i$. The error is
+$\len(\sum_{i\in J}E_i)-|\bigcup_{i\in J}B_i|$.
+Any submodule containing representatives of $r$ distinct standard monomials has length at least $r$. Adjoin their parameter monomials in decreasing order of the exponent tuples. Every step is strict, since a relation expressing the newly added term through larger ones modulo $I$ would put its tuple in $M$. Hence
+\[
+ \len\left(E_i\cap\sum_{j\in U}E_j\right)
+ \ge \left|B_i\cap\bigcup_{j\in U}B_j\right|.
+\]
+Length additivity on adding one summand proves (4). This works without a coefficient field.
+
+\hd{A sufficient numerical condition}
+Assume $d\ge2$. The sign of $c_{d,d-j}$, if nonzero, is $(-1)^j$ by expansion. Dropping the higher odd terms, applying (4) to even terms and counting subsets through a point gives
+\[
+ F_m(M)-F_m(I)\le \frac{C(d,m)}{p}\sum_i\delta_{\{i\}},\quad
+ C(d,m)=c_{d,d-1}(m)+
+ \sum_{\substack{2\le j<p\\j\ {\rm even}}}j\,c_{d,d-j}(m).
+\]
+When $C(d,m)\le0$, apply the monomial product bound after filtration. Colength preservation and product inclusion give Theorem B. In dimension one lengths add in a discrete valuation ring. For $d=2,3$ only the first term of $C$ occurs. Direct expansion gives
+\[
+ C(4,m)=-m^2(m-1)(2m+11)/6,\qquad
+ C(5,m)=m^3(m-1)(m-7)/2 .
+\]
+Also $C(6,2)=-32$, $C(6,3)=-23$, $C(7,2)=-32$, and $C(d,1)=0$.
+
+\hd{Where this comparison stops}
+In dimension five take $I=\mm^3+(x_0x_3-x_1x_2-x_1x_4-x_2x_4)$ over a field. In the indicated order $M=\mm^3+(x_0x_3)$. Killing variable 3 erases the monomial relation. The original relation survives exactly when at least two of $1,2,4$ remain. Without killing 3 both relations survive. Thus the only positive errors are $\delta_{\{3\}}$ and the three pair errors through 3, each one. Consequently $F_m(M)-F_m(I)=C(5,m)/4>0$ for $m\ge8$. This obstructs the comparison step. The product bound in that range remains undecided by this argument.
+\newpage
+\ttl{An application in every regular local ring}
+\hd{Theorem C. A comparison along multiples}
+Keep $R,I$ as on page 1, in any dimension $d\ge1$, and set
+\[
+ P_r(t)=\prod_{j=0}^{r-1}(t+j),\quad T=e(I)^{1/d},\qquad
+ G_I(n)=d!\,L_I(n)-P_d(nT).
+\]
+For all integers $n,m\ge1$,
+\[
+ \boxed{\qquad 0\ \le\ \frac{G_I(mn)}{(mn)^d}\ \le\ \frac{G_I(n)}{n^d}.\qquad}
+\]
+For $m\ge2$ the right inequality is an equality precisely when $I^n$ is a power of $\mm$. The lower bound concerns the full rising factorial in \hsv{1}{Huneke--Smirnov--Validashti, Question 1.1} in the regular case. We compare only indices related by divisibility.
+
+\hd{Reduction and simultaneous section averages}
+It suffices to take $n=1$ and then apply the result to $I^n$, since $e(I^n)=n^de(I)$. Here use the degree filtration instead of the ordered filtration. In $\operatorname{gr}_{\mm}R=K[X_0,\ldots,X_p]$ over the residue field, take the homogeneous ideal of initial forms of $I$, then its monomial initial ideal $M$ in a fixed term order. Filtering the quotient and performing elimination degree by degree preserves each graded dimension. Taking products of initial forms and then leading monomials gives $M^m\subseteq M(I^m)$ for this construction. Passing to power series preserves finite lengths. Thus $L_M(1)=L_I(1)$, $L_M(m)\ge L_I(m)$, and hence $e(M)\ge e(I)$ by the \href{https://stacks.math.columbia.edu/tag/00K4}{Hilbert--Samuel polynomial}. No comparison of signed section sums is needed here.
+
+Let $\ell_j,B_j$ denote the mean colength and mean multiplicity over all $j$-variable coordinate sections of $M$, allowing every retained axis. Write $S(r,j)$ for Stirling numbers of the second kind. Averaging the monomial bounds for all retained axes gives
+\[
+ L_M(m)\le C_m^*=\sum_{j=1}^d c_{d,j}(m)\ell_j,\qquad
+ Q_r:=\sum_{j=1}^r(-1)^{r-j}j!\,S(r,j)\ell_j\ \ge B_r\ \ge T^r .
+\]
+Indeed $Q_r\ge B_r$ comes from the multiplicity bound in dimension $r$ and the uniformity of every smaller section under double averaging. The leading coefficient of $d!c_{d,j}(m)$ is $(-1)^{d-j}j!\,S(d,j)$ by the finite difference formula.
+
+\hd{The section product estimate}
+For an $s$-variable section, $s\ge2$, let $K$ be its Newton polyhedron and $C$ its complement in the orthant. Use $E=s!|C|$ and $E_i=(s-1)!|C\cap\{x_i=0\}|_{s-1}$, the multiplicities by the monomial volume formula on page 4 of the \posts{}. Nonnegative coordinates ensure that taking a coordinate face commutes with taking the Newton polyhedron. For $y\in K$ and $0<t<1$, points of $C$ above $ty$ coordinatewise lie in $ty+(1-t)C$ by convexity. The remaining strips have total volume at most $t\sum_i y_i E_i/(s-1)!$ by downward closure. Dividing by $t$ and passing to zero gives $\sum_i y_i E_i\ge E$.
+
+\newpage
+\ttl{The scalar defect and its equality cases}
+The simplex $\sum_i x_i E_i<E$ in the orthant lies in $C$, so $\prod_i E_i\ge E^{s-1}$. Write $D_s$ for the geometric mean of the multiplicities of the $s$-variable sections. Each $(s-1)$-variable section occurs $d-s+1$ times as a face. Taking geometric means gives $D_{s-1}^s\ge D_s^{s-1}$. Descending from $D_d=e(M)$ gives $B_r\ge D_r\ge e(M)^{r/d}\ge T^r$.
+
+\hd{An exact nonnegative decomposition}
+Let $[d\,r]$ denote the coefficient of $t^r$ in $P_d(t)$. Then
+\[
+ d!\,C_m^*=\sum_{r=1}^d [d\,r]\,m^rQ_r .
+\]
+To check this linear identity, set $\ell_j=P_j(N)/j!$ for all positive integers $N$. The recurrence $tP_j(t)=P_{j+1}(t)-jP_j(t)$ gives $Q_r=N^r$ by induction. With $Y=1-(1-X)^m$, the left side becomes $d![X^d](1-Y)^{-N}=P_d(mN)$. The test polynomials have distinct degrees, proving the identity. Subtract it from $m^d$ times the identity at one, where $C_1^*=L_I(1)$. We get
+\[
+\begin{aligned}
+ m^dG_I(1)-G_I(m)
+  ={}&d!(L_M(m)-L_I(m))+d!(C_m^*-L_M(m))\\
+     &+\sum_{r=1}^{d-1}[d\,r](m^d-m^r)(Q_r-T^r)\ \ge0 .
+\end{aligned}
+\]
+At $m=1$ the identity for $C_m^*$ gives $G_I(1)\ge0$, hence also $G_I(n)\ge0$ upon replacing $I$ by $I^n$.
+
+\hd{Equality}
+Take $d,m\ge2$. Equality forces $Q_1=T$. The least pure power exponents $b_i$ of $M$ satisfy
+\[
+ T=\av_i b_i\ge (\prod_i b_i)^{1/d}\ge e(M)^{1/d}\ge T
+\]
+by inclusion of the pure power ideal. Thus all $b_i=N$. Each retained axis attains the monomial bound since the average loss vanishes. For one such axis the convex profile satisfies $h(0)=N$, $h(N-1)>0$, $h(N)=0$. Its first $N$ integer differences are at most $-1$ and sum to $-N$, hence all equal $-1$. Thus $M$ is the $N$th power of the maximal ideal.
+
+The degree-preserving construction on page 6 now gives $I\subseteq\mm^N$. Indeed the initial ideal has no terms of degree below $N$, so no element of $I$ has order below $N$. Equal colengths then give $I=\mm^N$. Conversely, the length for $\mm^{mN}$ is $\binom{mN+d-1}d$. In dimension one all primary ideals are powers of the maximal ideal. This completes Theorem C. In particular $G_I(a)=0$ holds exactly when $I^a$ is a power of $\mm$. Indeed a zero at $a$ forces equality between $a$ and $2a$.
+
+\hd{In dimension two}
+For example, when $n=1$ and $d=2$, expansion cancels the highest powers of $T$ and gives
+\[
+ L_I(m)\le m^2 L_I(1)-\binom m2\sqrt{e(I)}.
+\]
+The correction depends on multiplicity. Taking $I=\mm^N$ gives equality for all $m$, and every other ideal in this dimension gives a strict inequality for $m\ge2$.
+
+\newpage
+\ttl{Examples, scope and checks}
+\hd{Why the starting power matters}
+In $K[[x,y]]$, let $I=(x^4,x^3y,xy^3,y^4)$. The exponent 2 of $x$ is missing in degree four. Pairwise sums of $0,1,3,4$ cover every integer from 0 to 8, so $I^2=\mm^8$. In Theorem C one has $T=4$, $G_I(1)=2$ and $G_I(2)=G_I(4)=0$. Equality from 2 to 4 therefore detects $I^2$. It does not force $I$ itself to be a maximal ideal power.
+
+\hd{Where regularity enters}
+In $K[[u,x_1,\ldots,x_d]]/(u^2)$ take $I=\mm$. Even replacing $T$ by $(e(I)/e(R))^{1/d}=1$ gives $G_I(1)=0$ and $G_I(2)=d!$, since the first two lengths are $1,d+2$. Thus the upper comparison with this normalization fails in every positive dimension.
+
+\hd{Earlier work and boundaries}
+The baseline is the \posts{}. See \ms{88}{Ma--Smirnov, Lemma 7.1.1 and Theorem 7.1.2} for the two-dimensional product-length calculation in the proof and the three-dimensional multiplicity bound. We use the counting estimate independently of any mixed-multiplicity identity for arbitrary pairs of ideals. Compare \ms{80}{their Theorem 6.1.3} for a different all-dimensional estimate and \ms{94}{Section 7.3} for the projection question.
+
+The allocation of a sorted multiset to slots has a precedent in the sorting operation described by \href{https://arxiv.org/pdf/math/0501246v2\#page=8}{Lam and Postnikov, Sections 2.2 and 3.1}. Append enough copies of a last dummy letter to make the size divisible by $m$, read the sorted list in rows of width $m$, then discard the dummy letters. Each column is one slot. The gap calculation uses the costs of reallocating those letters and the original section functional.
+
+\hd{Status and reproducibility}
+The earlier \href{https://github.com/wanli1145/polycube-hull-excess/tree/078d0c095e161874ec37ab33c1eeb37c486f0329/ordinary-powers/lean}{Lean development} covers the monomial finite-power estimate and its equality criterion. The sharp gaps, product extension and scalar comparison here are paper proofs. The accompanying scripts test examples using exact arithmetic. They provide no general certificate.
+
+The organizer selected the project and directed parallel review. OpenAI Codex and its agents proposed the extensions, drafted the arguments and wrote the tests. Qoder participated in mathematical exploration. This supplement awaits independent human review and further literature comparison. We make no priority claim. It has not been submitted to a journal.
+\end{document}

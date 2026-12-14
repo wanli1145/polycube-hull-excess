@@ -1,0 +1,7 @@
+Coefficient identities: 3078
+Plane ideals, powers checked, equalities, additional divisibility checks: 3431 17155 35 10293
+Layer d, q, ideals, powers checked, equalities: 3 3 128 384 3
+Layer d, q, ideals, powers checked, equalities: 4 2 64 192 3
+Nonmonomial b, lengths: 2 [4, 12, 24, 40, 60, 84]
+Nonmonomial b, lengths: 3 [5, 15, 30, 50, 75, 105]
+Singular normalized counterexamples checked: dimensions 1 to 18

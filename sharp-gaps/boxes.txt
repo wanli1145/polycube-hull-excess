@@ -1,0 +1,16 @@
+Calibration for 1200 (d,m,q) triples and 78 leading coefficients passed.
+d=4, m=2 coefficients on face averages = [16, -12, 1, 0]
+d=1, box side=5, powers 2..5: 5 ideals, 5 with equality
+d=2, box side=5, powers 2..4: 251 ideals, 18 with equality
+m=2 least positive gap in box 1, universal bound 1
+m=3 least positive gap in box 3, universal bound 3
+m=4 least positive gap in box 6, universal bound 6
+d=3, box side=3, powers 2..3: 979 ideals, 6 with equality
+m=2 least positive gap in box 1, universal bound 1
+m=3 least positive gap in box 4, universal bound 4
+d=4, box side=2, powers 2..3: 167 ideals, 3 with equality
+m=2 least positive gap in box 7/3, universal bound 7/3
+m=3 least positive gap in box 12, universal bound 12
+d=5, box side=2, powers 2..2: 7580 ideals, 3 with equality
+m=2 least positive gap in box 4, universal bound 4
+Numerical criterion for products checked.

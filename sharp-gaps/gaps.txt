@@ -1,0 +1,23 @@
+Planar sharp constant passed for m = 2 through 100
+Fixed weights and permutations passed: 248
+d=3 m=1 length=7 finite gap=0
+d=3 m=2 length=33 finite gap=1
+d=3 m=3 length=90 finite gap=4
+d=3 m=4 length=190 finite gap=10
+d=3 m=5 length=345 finite gap=20
+d=4 m=1 length=8 finite gap=0
+d=4 m=2 length=51 finite gap=7/3
+d=4 m=3 length=176 finite gap=12
+d=4 m=4 length=450 finite gap=110/3
+d=4 m=5 length=960 finite gap=260/3
+d=5 m=1 length=9 finite gap=0
+d=5 m=2 length=75 finite gap=4
+d=5 m=3 length=321 finite gap=51/2
+d=5 m=4 length=981 finite gap=93
+d=5 m=5 length=2436 finite gap=511/2
+d=6 m=1 length=10 finite gap=0
+d=6 m=2 length=106 finite gap=6
+d=6 m=3 length=553 finite gap=231/5
+d=6 m=4 length=1996 finite gap=988/5
+d=6 m=5 length=5719 finite gap=623
+All finite-power calculations passed: 50

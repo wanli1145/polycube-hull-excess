@@ -18,7 +18,7 @@ A [direct proof for $m=10$](DIRECT.md) avoids the computer search. It treats a s
 
 ## Sharp bounds at corners
 
-The [companion paper](CORNERS.md) studies the case in which every axis has a full layer. This is automatic when all side lengths exceed $2D$. For $T=(d!(H-D))^{1/d}$ the proposed bound is
+The companion paper **Sharp lattice bounds for corner cuts and applications to multiplicity** is available as a [10-page PDF](paper/corners.pdf), [LaTeX source](paper/corners.tex) or [web text](CORNERS.md). It studies the case in which every axis has a full layer. This is automatic when all side lengths exceed $2D$. For $T=(d!(H-D))^{1/d}$ the proposed bound is
 
 $$H\ge\binom{T+d-1}{d}.$$
 

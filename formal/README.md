@@ -6,6 +6,15 @@ This is an AI-assisted research draft. The declarations below have been checked 
 
 ## Start with the statements
 
+* [LocalBound.lean](LocalBound.lean) contains `Orthant.Local.hsv_explicit`. Its inputs are a commutative Noetherian local ring $R$, a natural number $d>0$ equal to its Krull dimension, and an ideal $I$ with radical $\mathfrak m$. It gives finite lengths for all powers, positive limits $e=e_R(I)$ and $r=e_R(\mathfrak m)\ge1$, and both inequalities below. Compare [the revised proof, pp. 8–9](corner-proof.pdf#page=8) and [Huneke, Smirnov and Validashti, Question 1.1](https://arxiv.org/pdf/1711.06951v2#page=1). The second bound follows by scaling each factor in the first.
+
+$$
+\prod_{i=0}^{d-1}\left((e/r)^{1/d}+i\right)\le d!\,\ell_R(R/I),\qquad
+\prod_{i=0}^{d-1}\left(e^{1/d}+i\right)\le d!\,\ell_R(R/I)\,r.
+$$
+
+The limits are $\lim_n d!\,\ell_R(R/A^n)/n^d$ for $A=I,\mathfrak m$. The statement spells out the products and limits using mathlib operations, including the finiteness needed to convert each extended natural length to a natural number. The proof imposes no restriction on characteristic, the size of the residue field or equidimensionality. See the [local ring proof guide](LOCAL.md) for the reduction and a list of the formal modules.
+
 * [Main.lean](Main.lean) contains `Orthant.Series.ma_smirnov_explicit`, a proposed formal answer to [Ma and Smirnov, Conjecture 7.3.1, p. 94](https://arxiv.org/pdf/2508.19893v2#page=94). It quantifies over a field, a natural number $p$, and any set of generating exponents for a monomial ideal $I$ of $R=k[[x_0,\ldots,x_p]]$ with radical the maximal ideal. The theorem proves finiteness of the relevant lengths, existence of the ordinary Hilbert–Samuel limit $e=\lim_n (p+1)!\,\ell(R/I^n)/n^{p+1}$, and the alternating bound on this same $e$. `main_bounds` also gives the rising-factorial length bound for these ideals.
 * [Sharp.lean](Sharp.lean) contains `Corner.sharp_bound`, `sharp_equality`, `sharp_deficit` and `sharp_stability`. Here $d=p+1$, $T\ge 0$ and $T^d=d!|C|$. For the bounded complement $C$ of a closed convex upper set in the orthant, the number of nonnegative lattice points is at least $T(T+1)\cdots(T+d-1)/d!$. For $d\ge2$ equality holds precisely on the open-top standard simplices of integral height, including height zero. Both stability estimates use $T>0$.
 * [CornerBound.lean](CornerBound.lean) gives the geometric estimate `corner_stability` in terms of the section deficit. The estimate in [Sharp.lean](Sharp.lean) instead uses the excess lattice count.
@@ -28,9 +37,9 @@ Here $S$ denotes Stirling numbers of the second kind. In the final statement, `k
 | (8)–(10) | Stirling, Heights, Sites, Equality, Deficit and Sharp. Inversion, column counts, simultaneous reindexing of faces, the actual lattice bound and equality. |
 | (11)–(13) | Poly. Combination and concentration from explicit hypotheses on the volumes, missing cells, single-corner estimates and set inclusions. The decomposition into corner boxes is a paper argument. |
 | (14) | Riemann, Length, Newton, Columns, Monomial, SeriesDefs, SeriesSupport, SeriesPrimary, SeriesLength, SeriesPower, SeriesSection, Projections and Main. Includes the asymptotic count, coefficients of formal series, powers of ideals, quotient lengths and the limit. |
-| (15) | Monomial, theorem `Orthant.Newton.general_transfer`. This is a **conditional** transfer from length comparisons, a multiplicity limit and a lower-dimensional error estimate. The construction of these data for general Noetherian local rings remains a paper argument. |
+| (15) | [LocalBound](LocalBound.lean), [LocalLimits](LocalLimits.lean) and [LocalTransfer](LocalTransfer.lean). The proof includes polynomiality, Krull dimension growth estimates, passage to the associated graded ring, construction of linear parameters, finite module comparisons and standard monomials. |
 
-The sharpness example for the stability exponent and the classification of equality in (14) are also given on paper. There is no claim of a full Lean proof for [Huneke, Smirnov and Validashti, Question 1.1](https://arxiv.org/pdf/1711.06951v2#page=1).
+The example showing sharpness of the stability exponent and the equality classifications for (14) and (15) are paper arguments. The formal statement for (15) concerns ordinary multiplicities. The mixed multiplicity conjecture in §2 of the cited paper is a separate question.
 
 ## Reproduce the Lean check
 

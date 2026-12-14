@@ -1,7 +1,7 @@
 # Convex-hull excess and the missing cells of a polycube
 
-**Research draft · 14 December 2026 · open for independent verification.**
-The papers below present proposed proofs and separate exact computational checks. It has not been peer reviewed or submitted to a journal. No claim of priority is made.
+**Research draft · 15 December 2026 · open for independent verification.**
+The papers below present proposed proofs and separate exact computational checks. The drafts await independent review and have not been submitted to a journal. No claim of priority is made.
 
 ## Questions and results
 
@@ -18,9 +18,15 @@ The paper **Three small convex-hull excesses of polycubes** gives geometric proo
 
 ## Sharp bounds at corners
 
-**Lean update.** The [revised proof](formal/corner-proof.pdf) includes an inscribed simplex argument. The [Lean sources and reproduction instructions](formal/) cover the sharp lattice bound with equality, quantitative stability and the alternating projection bound for monomial ideals in formal power series rings. The [precise projection statement](formal/Main.lean) uses the Hilbert–Samuel limit of actual quotient lengths. The general local ring application in (15) remains a proposed paper proof.
+**Local ring update.** The [revised paper, §6](formal/corner-proof.pdf#page=8) and [explicit Lean statement](formal/LocalBound.lean) address the normalized inequality (15) and [Huneke–Smirnov–Validashti, Question 1.1](https://arxiv.org/pdf/1711.06951v2#page=1). For a Noetherian local ring of dimension $d>0$ and an ideal $I$ primary to its maximal ideal $\mathfrak m$, put $e(R)=e_R(\mathfrak m)$. The proposed bound is
 
-The companion paper **Sharp lattice bounds for corner cuts and applications to multiplicity** is available as a [10-page PDF](paper/corners.pdf), [LaTeX source](paper/corners.tex) or [web text](CORNERS.md). It studies the case in which every axis has a full layer. This is automatic when all side lengths exceed $2D$. For $T=(d!(H-D))^{1/d}$ the proposed bound is
+$$
+\prod_{i=0}^{d-1}\left((e_R(I)/e(R))^{1/d}+i\right)\le d!\,\ell_R(R/I).
+$$
+
+The statement derives existence of both multiplicity limits from the ring hypotheses. The [Lean guide](formal/) includes reproduction instructions, the sharp lattice estimate, quantitative stability and the [alternating projection inequality](formal/Main.lean) for monomial ideals in formal power series rings.
+
+The original version of **Sharp lattice bounds for corner cuts and applications to multiplicity** is available as a [10-page PDF](paper/corners.pdf), [LaTeX source](paper/corners.tex) or [web text](CORNERS.md). It studies the case in which every axis has a full layer. This is automatic when all side lengths exceed $2D$. For $T=(d!(H-D))^{1/d}$ the proposed bound is
 
 $$H\ge\binom{T+d-1}{d}.$$
 

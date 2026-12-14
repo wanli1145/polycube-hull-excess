@@ -4,7 +4,7 @@
 \usepackage[hidelinks,pdfauthor={},pdftitle={Sharp lattice bounds for corner cuts and applications to multiplicity}]{hyperref}
 \newcommand{\drafttitle}{Sharp lattice bounds for corner cuts}
 \pagestyle{myheadings}
-\markright{\small\itshape \drafttitle\hfill \normalfont\scriptsize PROOF REVISION\quad 14 DEC 2026\quad}
+\markright{\small\itshape \drafttitle\hfill \normalfont\scriptsize PROOF REVISION\quad 15 DEC 2026\quad}
 \setlength{\parskip}{3pt plus 0.5pt}
 \setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
@@ -14,13 +14,13 @@
 \widowpenalty=8000
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily DISCRETE GEOMETRY \enspace / \enspace COMMUTATIVE ALGEBRA\hfill 14 DECEMBER 2026}\par
+\noindent{\small\sffamily DISCRETE GEOMETRY \enspace / \enspace COMMUTATIVE ALGEBRA\hfill 15 DECEMBER 2026}\par
 \vspace{1pt}\hrule\vspace{14pt}
 \noindent{\LARGE\bfseries Sharp lattice bounds for corner cuts\\[4pt] and applications to multiplicity}\par
 \vspace{6pt}
 \noindent\textit{AI-assisted revision. The algebraic applications await independent review.}\par
 \vspace{9pt}
-\begingroup\small\noindent\textbf{Abstract.}\enspace How many lattice points must lie outside an upward-closed convex set in the positive orthant if the omitted volume is fixed? We propose a sharp bound, with equality for integral simplex cuts, and a quantitative estimate near equality. A dilation about any point of the upper set yields an inscribed simplex and an explicit stability constant. We combine this construction with a quadrature formula that is exact on the height functions of integral simplex cuts. It gives a bound for polycubes with full layers in each direction. It also yields proposed proofs of \href{https://arxiv.org/pdf/2508.19893v2\#page=94}{Ma--Smirnov, Conjecture 7.3.1} and a normalized form of \href{https://arxiv.org/pdf/1711.06951v2\#page=1}{Huneke--Smirnov--Validashti, Question 1.1}. Sections 1--5 are self-contained. Section 6 states the algebraic inputs for the latter application.\par\endgroup
+\begingroup\small\noindent\textbf{Abstract.}\enspace How many lattice points must lie outside an upward-closed convex set in the positive orthant if the omitted volume is fixed? We propose a sharp bound, with equality for integral simplex cuts, and a quantitative estimate near equality. A dilation about any point of the upper set yields an inscribed simplex and an explicit stability constant. We combine this construction with a quadrature formula that is exact on the height functions of integral simplex cuts. It gives a bound for polycubes with full layers in each direction. It also yields proposed proofs of \href{https://arxiv.org/pdf/2508.19893v2\#page=94}{Ma--Smirnov, Conjecture 7.3.1} and a normalized form of \href{https://arxiv.org/pdf/1711.06951v2\#page=1}{Huneke--Smirnov--Validashti, Question 1.1}. Sections 1--5 are self-contained. Section 6 compares colengths and both leading coefficients. The accompanying Lean files construct the reduction for arbitrary residue fields.\par\endgroup
 \section{Main statements and scope}
 
 Use $\mathbb N=\{0,1,\ldots\}$, write $O_d=\mathbb R_{\ge0}^d$, and let $d\ge2$. An upper set is a set $K$ satisfying $K+O_d\subseteq K$. In this note a corner cut $C$ means $O_d\setminus K$ where $K\subseteq O_d$ is a closed convex upper set and $C$ is bounded. Boundary conventions matter for lattice points. Points on $K$ are excluded from $C$.
@@ -245,7 +245,7 @@ Here $\Delta_T^{(*)}$ is the full simplex in the inward orthant at this corner, 
 
 \section{Applications to multiplicity and colength}
 
-This section uses the Hilbert--Samuel and graded Hilbert polynomial theorems, linear Noether normalization over an infinite field, and the standard monomial basis theorem. We include the monomial case in full. The argument is a proposed solution to the specific questions as worded in the cited versions. The algebraic reduction and the question of priority deserve independent verification.
+We use the Hilbert--Samuel theorem and the standard monomial basis theorem in the paper proof. The Lean development derives the required polynomiality, growth bounds and basis statements. The two questions below are interpreted as in the cited versions.
 
 \par\noindent \textbf{Monomial projections.} Let $R=k[[x_0,\ldots,x_p]]$ with $d=p+1$, and let $I$ be a monomial ideal primary to the maximal ideal. Its Newton polyhedron is $K=\operatorname{conv}\{a_1,\ldots,a_s\}+O_d$, where $a_h$ are exponent vectors of a monomial generating set. The cut $C$ is bounded because $I$ contains a power of every variable. For $m\in\mathbb N^p$, use
 \begin{equation*}
@@ -296,18 +296,45 @@ for every such monomial ideal. Membership in $I$ implies membership of the expon
 \binom{(e_R(I)/e(R))^{1/d}+d-1}{d}\ \le\ \ell_R(R/I).}
 \tag{15}
 \end{equation*}
-Here $e(R)=e_R(\mathfrak m)$. For $d=1$ the monomial estimate is immediate, and the same reduction applies. The proof follows the scalar multiplicity arguments of \href{https://arxiv.org/pdf/1711.06951v2\#page=4}{Huneke--Smirnov--Validashti, proof of Theorem 3.1, pp. 4--5}. The nonlinear inequality (15) requires tracking the ratio explicitly.
+Here $e(R)=e_R(\mathfrak m)$ and $e_R(A)=\lim_{n\to\infty}d!\,\ell_R(R/A^n)/n^d$ for each $\mathfrak m$-primary ideal $A$. The passage to initial ideals follows the proof of \href{https://arxiv.org/pdf/1711.06951v2\#page=4}{Huneke--Smirnov--Validashti, Theorem 3.1, pp. 4--5}. We give the rank comparison in both directions to explain why the normalization in (15) is valid even in the presence of torsion.
 
-\begin{enumerate}
-\item Extend the residue field to an infinite field if needed by $R\to R[z]_{\mathfrak m R[z]}$. This flat local map has a field as its closed fiber. It preserves lengths of the extended finite-length modules and hence Hilbert--Samuel functions and multiplicities.
-\item Let $G=\operatorname{gr}_{\mathfrak m}R$ and $J=I^*$ be the homogeneous form ideal. Use the homogeneous maximal ideal for lengths and multiplicities in $G$. Then $\ell(G/J)=\ell(R/I)$, $e(G)=e(R)$ and $e_R(I)\le e_G(J)$. Indeed $J^n\subseteq(I^n)^*$, and passing to associated graded quotients preserves lengths. The identity of ring multiplicities follows from equality of the two maximal-ideal Hilbert functions.
-\item Take a linear Noether normalization $S=k[t_1,\ldots,t_d]\subseteq G$ over the residue field $k$ and $a=J\cap S$. The finite graded $S$-module $G$ has rank $e(G)$. To see this, choose homogeneous elements giving a basis over the fraction field, take the free submodule that they generate, and note that the torsion quotient has dimension at most $d-1$. The graded Hilbert function gives the asserted rank. For the multiplicity comparison, write $F$ for this free submodule and $U=G/F$. Reducing modulo $a^n$ gives a right exact sequence $F/a^nF\to G/a^nG\to U/a^nU\to0$. Choose $b$ with $S_+^b\subseteq a$. Since $U/a^nU$ is a quotient of $U/S_+^{bn}U$, its length is $O(n^{d-1})$. Indeed, if the degrees of homogeneous generators of $U$ are at most $c$, then $(U/S_+^{bn}U)_j=0$ for $j\ge bn+c$. Sum the graded Hilbert function of $U$ up to that cutoff. For $d=1$ the module $U$ has finite length. Hence $\ell_S(G/a^nG)\le e(G)\ell_S(S/a^n)+O(n^{d-1})$. Here $a$ is primary to $S_+$ and $G/S_+G$ is finite-dimensional graded with degree-zero part $k$, so lengths are measured by the same vector-space dimension. Explicitly, $\ell_G(G/a^nG)=\dim_k(G/a^nG)=\ell_S(G/a^nG)$ for all $n\ge1$. The rank argument does not require $G$ to be torsion-free or equidimensional. Taking leading coefficients gives $e_G(aG)\le e(G)e_S(a)$. Now $aG\subseteq J$ gives $\ell_G(G/J^n)\le\ell_G(G/a^nG)$ for every $n$, and $S/a\hookrightarrow G/J$. Combining these comparisons gives
-\begin{equation*}
-\frac{e_R(I)}{e(R)}\le e_S(a),\qquad \ell_S(S/a)\le \ell_R(R/I).
-\end{equation*}
-\item For any monomial order put $M=\operatorname{in}(a)$. Standard monomials give $\ell_S(S/M)=\ell_S(S/a)$, and $M^n\subseteq\operatorname{in}(a^n)$ gives $e_S(a)\le e_S(M)$ by comparing lengths for every $n$. Apply the monomial estimate to $M$ and use monotonicity to obtain (15).
+\par\noindent\textit{From lengths to graded dimensions.}
+The flat local extension $R\to R[z]_{\mathfrak m R[z]}$ preserves dimension. It takes $\mathfrak m$ to the new maximal ideal, so a composition series of any finite-length module remains a composition series. We may thus assume that $k=R/\mathfrak m$ is infinite. Put $G=\operatorname{gr}_{\mathfrak m}R$, $D=G_+$ and let $J=I^*$ be the kernel of $G\to\operatorname{gr}_{\mathfrak m/I}(R/I)$. Multiplication of initial forms gives $J^n\subseteq (I^n)^*$. Counting successive quotients of the induced filtrations gives
+\[
+\ell_R(R/\mathfrak m^n)=\dim_k G/D^n,\qquad
+\ell_R(R/I^n)\le\dim_k G/J^n,
+\]
+with equality in the second comparison for $n=1$. No coefficient field in $R$ is needed.
 
-\end{enumerate}
+\par\noindent\textit{A two-sided estimate.}
+Suppose that $G$ is finite over $S=k[t_1,\ldots,t_s]$, $s\ge1$, via a homomorphism of $k$-algebras, possibly with kernel. Write $\rho$ for its rank over $S$. Take an injection $\phi:S^\rho\to G$ given by lifts of a basis over the fraction field. Some nonzero $h\in S$ kills the finite torsion cokernel $U$. For any ideal $a$ primary to $S_+$,
+\[
+\left|\dim_k G/a^nG-\rho\dim_k S/a^n\right|=O(n^{s-1}).
+\]
+Indeed, the upper error is bounded by $\dim_k U/a^nU$, at most a fixed number of copies of $\dim_k S/(a^n,h)$. For the reverse estimate use $\psi:G\to S^\rho$ defined by $\phi\psi(g)=hg$. Modulo $a^n$ its image contains $h(S/a^n)^\rho$, so its cokernel has dimension at most $\rho\dim_k S/(a^n,h)$. For a direct estimate choose $b$ with $t_i^b\in a$ for all $i$. If $t^\alpha$ is the leading monomial of $h$, every standard exponent of $(a^n,h)$ lies in $[0,bn)^s$ and has some coordinate strictly below $\alpha_i$. There are at most $(\sum_i\alpha_i)(bn)^{s-1}$ such exponents. This includes the case $s=1$.
+
+\par\noindent\textit{Selecting linear parameters.}
+Start with degree-one algebra generators $y_1,\ldots,y_s$ of $G$. As variables are discarded we keep $G$ finite over the subalgebra they generate and maintain $D^{n+c}\subseteq (y_1,\ldots,y_s)^n$ for all $n$, with fixed $c$. Initially $c=0$. Map $t_i$ to $y_i$ in the preceding estimate with $a=S_+$. Since $\dim_k S/S_+^n=\binom{n+s-1}{s}$, we get
+\[
+\rho\binom{n+s-1}{s}\le \ell_R(R/\mathfrak m^{n+c})+O(n^{s-1}).
+\]
+If $s>d$, this forces $\rho=0$. There is then a nonzero polynomial relation, since $G$ is a finite torsion module. Taking a nonzero homogeneous component gives a relation of degree $q$. Over the infinite field a linear change makes this relation monic in the last variable. Thus $G$ remains finite over the smaller subalgebra. If $B$ is the old ideal and $B'$ the ideal after discarding that variable, the relation gives $B^{q+1}\subseteq B'B^q$, hence $B^{n+q}\subseteq (B')^n$. Increasing $c$ by $q$ preserves the required containment.
+
+Stop at $d$ variables, padding by zeros if necessary. The displayed estimate gives $\rho\le e(R)$. In fact equality follows from $S_+G\subseteq D$ and the upper estimate. In particular $\rho>0$, so the map from $S$ is injective and $e(R)\ge1$.
+
+\par\noindent\textit{Contraction and initial ideals.}
+Now let $a$ be the inverse image of $J$ in $S$. It is homogeneous, proper and of finite colength by $S/a\hookrightarrow G/J$, hence primary to $S_+$. Since $a^nG\subseteq J^n$, we have
+\[
+\ell_R(R/I^n)\le \dim_k G/a^nG
+ \le e(R)\dim_k S/a^n+O(n^{d-1}).
+\]
+For $M=\operatorname{in}(a)$ one has $M^n\subseteq\operatorname{in}(a^n)$, so standard monomials give $\dim_k S/a^n\le\dim_k S/M^n$, with equality for $n=1$. Taking leading coefficients and using the injection at level one gives
+\[
+\frac{e_R(I)}{e(R)}\le e_S(M),\qquad
+\dim_k S/M\le\ell_R(R/I).
+\]
+The monomial estimate and monotonicity give (15).
+
 For $P_d(z)=z^{\overline d}$, all coefficients are nonnegative and the degree is $d$. Indeed, for $a=c^{1/d}\ge1$, each factor satisfies $az+r\le a(z+r)$ for $r\ge0$. Multiplication gives $P_d(c^{1/d}z)\le cP_d(z)$ whenever $c\ge1$ and $z\ge0$. Taking $c=e(R)$ in (15) implies $P_d(e_R(I)^{1/d})\le d!\ell_R(R/I)e(R)$, the bound posed in \href{https://arxiv.org/pdf/1711.06951v2\#page=1}{Huneke--Smirnov--Validashti, Question 1.1, p. 1}. Their \href{https://arxiv.org/pdf/1711.06951v2\#page=3}{Conjecture 2.4, p. 3} is a separate mixed multiplicity formulation. The argument for (15) uses ordinary multiplicities throughout.
 
 \par\noindent \textbf{Equality in (15) for regular rings.} If $R$ is regular, its associated graded ring is a polynomial ring. Take $S=G$. Equality forces equality in the monomial estimate for $M$. In particular $M$ contains every lattice monomial in its Newton polyhedron, since the first lattice count bound is exact. Proposition B and its equality characterization imply that the complement is an integral simplex cut. Hence $M=S_+^q$ for an integer $q\ge1$. As $a$ is homogeneous and taking its initial ideal preserves the Hilbert function, $a=S_+^q$. It follows that $I\subseteq\mathfrak m^q$, and equality of colengths gives $I=\mathfrak m^q$. If the residue field was extended, this conclusion descends by faithful flatness. Conversely the Hilbert function of a polynomial ring gives equality for each such power. In dimension one the assertion follows directly for a discrete valuation ring.
@@ -322,6 +349,6 @@ For $P_d(z)=z^{\overline d}$, all coefficients are nonnegative and the degree is
 
 \end{itemize}
 The conjecture numbers refer to the linked versions. Checking those formulations does not establish priority. A fuller literature comparison and independent review of (7), (14), (15) and the stability estimate are pending. No extension of (1) to arbitrary polycubes is asserted.
-\par\smallskip\noindent\textbf{Disclosure.} This draft was developed with OpenAI Codex and parallel AI agents. Qoder contributed to the search and critique through MathLab. No independent human verification, journal submission or priority claim is represented here. The accompanying Lean 4 files include the lattice bound and equality cases, the stability estimate with constant $4d$, the quadrature inequality and a formal reading of (14) for monomial ideals in power series rings. In \texttt{Main.lean}, multiplicity is the limit of $d!\,\ell(R/I^n)/n^d$ with lengths computed by \texttt{Module.length}. The sharpness example, the full-layer decomposition, the classification of equality in (14) and the general ring reduction in (15) remain paper arguments. The formal statements require independent comparison with the printed claims.
+\par\smallskip\noindent\textbf{Disclosure.} This draft was developed with OpenAI Codex and parallel AI agents. Qoder contributed to the search and critique through MathLab. No independent human verification, journal submission or priority claim is represented here. The Lean 4 files cover the sharp lattice estimate, its equality cases, the $4d$ stability bound, the quadrature and formal readings of (14) and (15). In \texttt{LocalBound.lean}, the statement \texttt{hsv\_explicit} includes finiteness of all lengths, both Hilbert--Samuel limits and both product bounds. The sharpness example, the full-layer decomposition and the equality arguments for (14) and (15) remain paper arguments. Independent comparison of the formal and printed statements is invited.
 \par\smallskip\noindent\url{https://github.com/wanli1145/polycube-hull-excess}
 \end{document}

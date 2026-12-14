@@ -10,21 +10,24 @@ Let $C$ be a finite nonempty face-connected set of lattice sites in $\mathbb Z^d
 $$D=\operatorname{vol}(\operatorname{conv} P)-n,\qquad H=\operatorname{vol}(B)-n.$$
 
 1. **Stability.** In every direction at most $\lfloor 2D\rfloor$ layers are incomplete relative to $B$. Consequently $H\le\lfloor 2D\rfloor^d$. In dimension three the exponent is necessary even for large $D$.
-2. **Small excess.** In dimension three, $n\ge5$ and $D=5/3$ imply $H=2$. This addresses [Sascha Kurz, §II.6, Conjectures for d = 3, item 2](https://arxiv.org/pdf/2612.18485v1#page=70). In particular the necessary condition for $m=10$ in item 1 follows as well. We make no claim here for $m=11,13$.
-3. **Reduction.** For arbitrary fixed $D$, deleting repeated full layers reduces the problem to boxes of side lengths at most $2\lfloor 2D\rfloor+1$, preserving $H,D$ but possibly changing $n$. For the specific question above we need only lengths 2 and 3.
+2. **Small excess.** In dimension three, $n\ge5$ and $D=5/3$ imply $H=2$. This addresses [Sascha Kurz, §II.6, Conjectures for d = 3, item 2](https://arxiv.org/pdf/2612.18485v1#page=70). In particular the necessary condition for $m=10$ in item 1 follows as well. The [classification](SPECTRA.md) also gives the proposed necessary directions for $m=11,13$ when $n\ge7$, completing the list in item 1.
+3. **Counting.** At fixed excess and dimension, translation classes have a [rational generating series](SPECTRA.md) in the side lengths and the number of missing cells.
+4. **Reduction.** For arbitrary fixed $D$, deleting repeated full layers reduces the problem to boxes of side lengths at most $2\lfloor 2D\rfloor+1$, preserving $H,D$ but possibly changing $n$. The check for $m=10$ needs only lengths 2 and 3. The extension to $m=11,13$ uses lengths 2 through 4.
 
 See [the argument](PROOF.md) for the unbounded-size step. The terminology and the planar lattice calculation are closely related to [Kurz, pp. 62–65 of the PDF](https://arxiv.org/pdf/2612.18485v1#page=62). Kurz reports a search in nine specified boxes in [§II.13](https://arxiv.org/pdf/2612.18485v1#page=129). We include our own verification from scratch.
 
 ## Reproduction
 
-Use Python 3.9+ with assertions enabled. No packages or downloaded data are needed.
+Use Python 3.10+ with assertions enabled. No packages or downloaded data are needed.
 
 ~~~sh
 python3 -B checks/staircase.py
 python3 -B checks/kernels.py
+python3 -B checks/spectra.py
+python3 -B checks/runs.py
 ~~~
 
-For the kernel check the sides are sorted. We restrict to face-connected configurations spanning the stated box with at least five cells, at least two holes, and at most two incomplete layers on each axis. Reflections and permutations of equal axes preserve all quantities. The counts below exclude permutations of unequal axes.
+For the original $m=10$ kernel check the sides are sorted. We restrict to face-connected configurations spanning the stated box with at least five cells, at least two holes, and at most two incomplete layers on each axis. Reflections and permutations of equal axes preserve all quantities. The counts below exclude permutations of unequal axes.
 
 | Box | Labelled configurations | Symmetry orbits | Orbits with $6D=10$ | Violations |
 |---|---:|---:|---:|---:|
@@ -35,6 +38,13 @@ For the kernel check the sides are sorted. We restrict to face-connected configu
 
 The scripts use integer supporting planes and exact fractions. They check the finite claims only. The reduction and general bounds require mathematical review.
 
+The extension has a separate search with different filters. It retains 580 labelled configurations in 47 orbits. To reproduce the optional cross-check, compile the C++17 checker and pipe its full output into the independent incremental hull checker. Both use integer arithmetic and compare every occupancy mask, axis flag and volume, without quotienting by symmetries.
+
+~~~sh
+c++ -std=c++17 -O2 checks/corners.cpp -o /tmp/polycube-corners
+/tmp/polycube-corners | python3 -B checks/compare.py
+~~~
+
 ## Provenance
 
-AI-assisted work in progress. The coordinating researcher selected the topic and requested parallel exploration. OpenAI Codex and its parallel agents developed the arguments and verification code. A separate Qoder session was tasked with independent analysis. This repository does not attest to independent human verification, formal verification or journal acceptance. Corrections and counterexamples are welcome.
+AI-assisted work in progress. The coordinating researcher selected the topic and requested parallel exploration. OpenAI Codex and its parallel agents developed the arguments and verification code. Qoder reviewed the choice of a counting approach, questions of uniqueness and a separate manual proof attempt. Its suggestions were checked selectively. This repository does not attest to independent human verification, formal verification or journal acceptance. Corrections and counterexamples are welcome.

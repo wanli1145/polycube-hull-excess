@@ -28,7 +28,7 @@ Every nonbox pattern in any dimension has excess at least $1/2$, without assumin
 
 For a face-connected pattern there are no empty internal layers. Layers missing a global extremum of a horizontal coordinate number at most $\sum_j 2E_j$ by the planar observation. Every other incomplete layer is a nonbox in its own span and costs at least $1/2$ in $D_i$. Thus in each direction the number of incomplete layers is at most $2(D-R)\le2D$. Each missing site has **every** coordinate in the corresponding set of incomplete layers. Taking the product proves the claimed bound.
 
-The constant in $H\le 2^d D^d$ is attained already by a planar rectangle minus one corner, with all further side lengths one. The exponent cannot decrease: start with one cube and take $t$ rounds of successive positive steps through the $d$ axes, retaining every site. Then $H=(t+1)^d-dt-1$. The hull lies in $0\le x_1\le t+1$ and $-2\le x_j-x_1\le1$ for $j>1$. Hence $D=O_d(t)$.
+For $d\ge2$ the constant in $H\le 2^d D^d$ is attained already by a planar rectangle minus one corner, with all further side lengths one. The exponent cannot decrease: start with one cube and take $t$ rounds of successive positive steps through the $d$ axes, retaining every site. Then $H=(t+1)^d-dt-1$. The hull lies in $0\le x_1\le t+1$ and $-2\le x_j-x_1\le1$ for $j>1$. Hence $D=O_d(t)$.
 
 ## 2. An improvement when 6D = 10
 

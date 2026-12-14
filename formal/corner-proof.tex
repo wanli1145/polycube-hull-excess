@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Sharp lattice bounds for corner cuts and applications to multiplicity}]{hyperref}
+\newcommand{\drafttitle}{Sharp lattice bounds for corner cuts}
+\pagestyle{myheadings}
+\markright{\small\itshape \drafttitle\hfill \normalfont\scriptsize PROOF REVISION\quad 14 DEC 2026\quad}
+\setlength{\parskip}{3pt plus 0.5pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily DISCRETE GEOMETRY \enspace / \enspace COMMUTATIVE ALGEBRA\hfill 14 DECEMBER 2026}\par
+\vspace{1pt}\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries Sharp lattice bounds for corner cuts\\[4pt] and applications to multiplicity}\par
+\vspace{6pt}
+\noindent\textit{AI-assisted revision. The algebraic applications await independent review.}\par
+\vspace{9pt}
+\begingroup\small\noindent\textbf{Abstract.}\enspace How many lattice points must lie outside an upward-closed convex set in the positive orthant if the omitted volume is fixed? We propose a sharp bound, with equality for integral simplex cuts, and a quantitative estimate near equality. A dilation about any point of the upper set yields an inscribed simplex and an explicit stability constant. We combine this construction with a quadrature formula that is exact on the height functions of integral simplex cuts. It gives a bound for polycubes with full layers in each direction. It also yields proposed proofs of \href{https://arxiv.org/pdf/2508.19893v2\#page=94}{Ma--Smirnov, Conjecture 7.3.1} and a normalized form of \href{https://arxiv.org/pdf/1711.06951v2\#page=1}{Huneke--Smirnov--Validashti, Question 1.1}. Sections 1--5 are self-contained. Section 6 states the algebraic inputs for the latter application.\par\endgroup
+\section{Main statements and scope}
+
+Use $\mathbb N=\{0,1,\ldots\}$, write $O_d=\mathbb R_{\ge0}^d$, and let $d\ge2$. An upper set is a set $K$ satisfying $K+O_d\subseteq K$. In this note a corner cut $C$ means $O_d\setminus K$ where $K\subseteq O_d$ is a closed convex upper set and $C$ is bounded. Boundary conventions matter for lattice points. Points on $K$ are excluded from $C$.
+
+For the application to local rings, one coordinate is the height and the remaining $p=d-1$ coordinates form the domain of integration. In dimension three, for instance, the integral in (7) is over a two-dimensional quadrant. The sharp length estimate is stated in (15).
+
+Write $v=|C|$, $T=(d!v)^{1/d}$, and $a_i=|C\cap\{x_i=0\}|_{d-1}$. Write $C_J$ for the section in which all coordinates in $J$ vanish, using the remaining axes as its ambient orthant. Let $\Delta_T=\{x\in O_d:\sum_i x_i<T\}$.
+
+\par\noindent \textbf{Proposition A (coordinate sections).} The following bounds hold.
+
+\begin{equation*}
+\prod_{i=1}^d ((d-1)!\,a_i)\ \ge\ T^{d(d-1)},\qquad
+\sum_{i=1}^d (d-1)!\,a_i\ \ge\ dT^{d-1}.
+\end{equation*}
+
+For $v>0$ put $\eta=\sum_i (d-1)!\,a_i/(dT^{d-1})-1$. The following explicit bound holds.
+\begin{equation*}
+|C\mathbin{\triangle}\Delta_T|\le 4d\,v\sqrt\eta.
+\end{equation*}
+The exponent $1/2$ cannot be increased. The product inequality allows an independent scaling of each axis, and hence its equality shapes are coordinate simplices up to that scaling.
+
+\par\noindent \textbf{Proposition B (lattice count).} With the same conventions,
+\begin{equation*}
+\#(C\cap\mathbb N^d)\ \ge\ \binom{T+d-1}{d}
+=\frac{T(T+1)\cdots(T+d-1)}{d!}.
+\end{equation*}
+The equality cases are precisely the standard cuts $\Delta_q$ with integer $q\ge0$.
+
+\par\noindent \textbf{Polycube application.} Let $P$ be a finite nonempty union of unit coordinate cubes with lattice anchors, let $B$ be its minimal axis-aligned box, and put $D=|\operatorname{conv}P|-|P|$, $H=|B|-|P|$, $V=H-D$. Assume that in each coordinate direction at least one whole layer perpendicular to that direction is present. Then
+\begin{equation*}
+H\ \ge\ \binom{(d!V)^{1/d}+d-1}{d}.
+\tag{1}
+\end{equation*}
+Subtracting $V$ from the right side leaves a strictly increasing function of $V$. Thus this is a sharp upper bound on $H$ at prescribed $D$, with exact equality on an infinite sequence of $D$. In particular,
+\begin{equation*}
+H\le D+\frac{(2(d-2)!\,D)^{d/(d-1)}}{d!}.
+\tag{2}
+\end{equation*}
+The leading coefficient is optimal. In dimension three (1) says $D\ge T^2/2+T/3$ with $T=(6V)^{1/3}$. The full-layer assumption is used in Section 5.
+
+\section{An inscribed simplex from coordinate sections}
+
+The empty cut gives both bounds immediately. Otherwise $0\in C$ by downward closure, and $C$ contains a small positive box since $K$ is closed. Thus $v>0$ and $a_i>0$ for every $i$. Put $F_i=(d-1)!\,a_i$.
+
+Fix any $y\in K$ and $0<t<1$. The key covering is
+\begin{equation*}
+ C\ \subseteq\ \big(ty+(1-t)C\big)
+ \ \cup\ \bigcup_{i=1}^d\{x\in C:x_i<ty_i\}.
+ \tag{3}
+\end{equation*}
+Indeed, for $x\in C$ outside all the thin slabs, $z=(x-ty)/(1-t)$ has nonnegative coordinates. If $z\in K$ then $x=ty+(1-t)z\in K$ by convexity, a contradiction. Hence $z\in C$.
+
+Every slice of $C$ perpendicular to axis $i$ projects into the section at zero, by downward closure. Fubini therefore bounds the volume of slab $i$ by $ty_i a_i$. The first set on the right of (3) has volume $(1-t)^d v$. Divide the resulting inequality by $t$ after moving this term to the left, and let $t$ decrease to zero. This gives
+\begin{equation*}
+ \frac{1-(1-t)^d}{t}\,v\le\sum_i a_i y_i
+ \quad\Longrightarrow\quad
+ \sum_i F_i y_i\ge d!v=T^d\qquad (y\in K).
+ \tag{4}
+\end{equation*}
+Consequently the whole simplex $S=\{x\in O_d:\sum_i F_i x_i<T^d\}$ lies in $C$. Its intercepts are $T^d/F_i$. Comparing volumes gives
+\begin{equation*}
+ \frac{T^{d^2}}{d!\prod_i F_i}=|S|\le v=\frac{T^d}{d!},
+ \qquad \prod_i F_i\ge T^{d(d-1)},\qquad
+ \sum_i F_i\ge dT^{d-1}.
+ \tag{5}
+\end{equation*}
+The last step uses AM--GM. Product equality gives $C=S$ up to a null set. In fact two cuts with closed upper complements that differ at $x$ differ on a small box $x+[0,\delta]^d$, by relative openness of one cut and upper closure of the other complement. Hence equality is pointwise. Conversely, for a coordinate simplex with intercepts $b_i>0$, one has $T^d=\prod_i b_i$ and $F_i=T^d/b_i$, giving product equality.
+
+A consequence for every $1\le k\le d$ is
+\begin{equation*}
+\operatorname{avg}_{|J|=d-k}\ k!\,|C_J|_k\ \ge\ T^k.
+\tag{6}
+\end{equation*}
+Apply the product inequality to every $r$-dimensional coordinate section. The geometric mean of the normalized $(r-1)$-section volumes of this section is at least its normalized $r$-volume to the power $(r-1)/r$. When all $r$-sections are used each $(r-1)$-section occurs equally often. Descend from $r=d$ to $r=k+1$, then take AM--GM. For $k=d$ this is the identity defining $T$.
+
+\section{Quantitative stability and the sharp exponent}
+
+Assume $v>0$ and set $W_i=F_i/T^{d-1}$, $M_i=\max(1,W_i)$. The simplex
+$\{x\in O_d:\sum_i M_i x_i<T\}$ lies in both $S$ and $\Delta_T$, and has volume $v/\prod_i M_i$. The sets $C$ and $\Delta_T$ have equal volume. Hence
+\[
+ \frac{|C\triangle\Delta_T|}{v}
+ \le 2\left(1-\prod_i M_i^{-1}\right)
+ \le 2\sum_i (1-M_i^{-1})
+ \le 4\sum_i|\sqrt{W_i}-1|.
+\]
+The middle inequality follows by telescoping products in $[0,1]$. The last follows from $1-u^{-2}\le 2(u-1)$ for $u\ge1$. By (5), $\prod_i W_i\ge1$, so $\sum_i\sqrt{W_i}\ge d$. We conclude that
+\[
+ \sum_i(\sqrt{W_i}-1)^2\le\sum_i W_i-d=d\eta,
+ \qquad |C\triangle\Delta_T|\le4d\,v\sqrt\eta
+\]
+by Cauchy--Schwarz. In particular $\eta=0$ forces $C=\Delta_T$ pointwise by the box argument in Section 2.
+
+For sharpness of the exponent, stretch the first two axes of $\Delta_1$ by $a=e^s$ and $a^{-1}$, $s>0$, to obtain $C_s$. Then $\eta=(a+a^{-1}-2)/d$. Fix the remaining coordinates at a sum below one, and divide the first two coordinates by the residual height. The two triangles have upper edges $u+v=1$ and $u/a+av=1$. The closure of their intersection has vertices
+\[
+ (0,0),\quad (1,0),\quad
+ \big(a/(1+a),1/(1+a)\big),\quad (0,1/a).
+\]
+Its area is $1/(1+a)$, a fraction $2/(1+a)$ of either triangle. Integrating the same fraction in every slice yields
+\[
+ \frac{|C_s\triangle\Delta_1|}{|\Delta_1|}
+   =2\,\frac{a-1}{a+1}=2\tanh(s/2)\sim s,\qquad
+ \eta\sim s^2/d \quad(s\downarrow0).
+\]
+Thus no larger exponent is possible even for a fixed dimension $d\ge2$.
+
+\section{A lattice quadrature and its inverse}
+
+For a finite-support function $g$ on $\mathbb N^p$, let $S_p(g)=\sum_{m\in\mathbb N^p}g(m)$. Write $I_p(f)=\int_{O_p} f$ and use evaluation at the origin for both operations in dimension zero. Subscripts $J$ on functions mean restriction to $x_i=0$ for $i\in J$. Write $\genfrac{\{}{\}}{0pt}{}{n}{k}$ for Stirling numbers of the second kind and $\genfrac{[}{]}{0pt}{}{n}{k}$ for unsigned Stirling numbers of the first kind.
+
+\par\noindent \textbf{Quadrature lemma.} Let $f:O_p\to\mathbb R_{\ge0}$ be convex with bounded support. Suppose $g(m)\ge f(m)$ and $g$ has finite support. Then
+\begin{equation*}
+I_p(f)\le Q_p(g):=
+\sum_{j=0}^p (-1)^j\frac{(p+1-j)!}{(p+1)!}
+\genfrac{\{}{\}}{0pt}{}{p+1}{p+1-j}
+\operatorname{avg}_{|J|=j} S_{p-j}(g_J).
+\tag{7}
+\end{equation*}
+The alternating expression on the right is a nonnegative linear combination of the individual $g(m)$.
+
+For $p=0$ this follows from the majorant assumption. For $p>0$ the function is continuous in the interior of the orthant, whose boundary is null. On each compact box its maximum is bounded by the largest vertex value by convexity, so it is Lebesgue integrable. In the unit cube in dimension $p\ge1$ take the bands
+\begin{equation*}
+q\le t_1+\cdots+t_p\le q+1,\qquad q=0,\ldots,p-1.
+\end{equation*}
+Every vertex of a band is Boolean. Two fractional coordinates allow perturbations in opposite directions preserving the sum, and with exactly one fractional coordinate the bounds on the sum are both strict, permitting a perturbation in that coordinate. Thus every $t$ in the band is a convex combination of its Boolean vertices. One can choose the coefficients measurably by listing the finitely many simplices spanned by affinely independent subsets of these vertices and using the first containing $t$. They cover the band because any affine dependence in a convex representation allows elimination of at least one vertex. Boundary ties between bands have measure zero.
+
+Apply convexity at $m+t$ and integrate over the bands. Average the rule over coordinate permutations. The resulting weights $w_\epsilon\ge0$ for $\epsilon\in\{0,1\}^p$ are symmetric, sum to 1, and are independent of the translate $m$. We obtain
+\begin{equation*}
+\int_{m+[0,1]^p}f\le\sum_\epsilon w_\epsilon f(m+\epsilon)
+\le\sum_\epsilon w_\epsilon g(m+\epsilon).
+\end{equation*}
+The first inequality is an equality whenever $f$ is affine on each translated band. Sum over $m\in\mathbb N^p$. The coefficient of $g(n)$ depends only on its zero set $Z=\{i:n_i=0\}$ and equals
+\begin{equation*}
+w(Z)=\sum_{\epsilon:\ \epsilon_i=0\ (i\in Z)} w_\epsilon.
+\end{equation*}
+In particular all point weights are nonnegative. By symmetry and binomial inversion there are constants $\gamma_j$ with $w(Z)=\sum_{J\subseteq Z}\gamma_{|J|}$. Hence the rule is of the form $\sum_j c_j\operatorname{avg}_{|J|=j}S_{p-j}(g_J)$ with $c_j=\binom pj\gamma_j$.
+
+To determine these coefficients take $f_N(x)=(N-\sum_i x_i)_+$ for each positive integer $N$ and $g_N$ its lattice restriction. This function is affine on each translated band. Integration and counting weak compositions give
+\begin{equation*}
+I_p(f_N)=\frac{N^{p+1}}{(p+1)!},\qquad
+S_{p-j}((g_N)_J)=\binom{N+p-j}{p+1-j}.
+\end{equation*}
+The count follows by adding a slack coordinate for the inequality $m_1+\cdots+m_{p-j}+t\le N-1$, with $t\ge0$ integral. These polynomials in $N$ on the right have distinct degrees $1,\ldots,p+1$ and vanish at zero. Already the tests $N=1,\ldots,p+1$ determine the rule uniquely, since a difference polynomial would have $p+2$ distinct roots. Write $z^{\overline k}=z(z+1)\cdots(z+k-1)$. The polynomial identities
+\begin{equation*}
+z^n=\sum_{k=1}^n (-1)^{n-k}\genfrac{\{}{\}}{0pt}{}{n}{k}z^{\overline k},
+\qquad
+z^{\overline n}=\sum_{k=1}^n\genfrac{[}{]}{0pt}{}{n}{k}z^k
+\end{equation*}
+follow by multiplication using $z\,z^{\overline k}=z^{\overline{k+1}}-kz^{\overline k}$ and $z^{\overline{n+1}}=(z+n)z^{\overline n}$. In particular the first gives exactly the coefficients in (7). The majorant step precedes binomial inversion, which is essential for the sign of the inequality.
+
+\par\noindent \textbf{An explicit rule.} There is also a direct construction of the averaged weights. For fixed $t\in[0,1]^p$ and $U$ uniform on $[0,1)$ let $s_j=\sum_{i\le j}t_i$ and $s_0=0$. The Boolean vector
+\begin{equation*}
+Y_j=\lfloor U+s_j\rfloor-\lfloor U+s_{j-1}\rfloor
+\end{equation*}
+has conditional mean $t$ and coordinate sum in the two adjacent integers bounding $s_p$. Thus the same band argument applies. For uniformly distributed $t$ the successive fractional parts of $U+s_j$, including $j=0$, are independent uniforms. Each carry is a descent in their relative order. After averaging over coordinate permutations, a vertex with $r$ ones has weight $A(p+1,r)/((p+1)!\binom{p}{r})$, with $A(n,r)$ the number of permutations of $n$ objects having $r$ descents. This gives a separate finite check of the coefficients in (7).
+
+\par\noindent \textbf{Inversion.} Averaging a further coordinate restriction of an averaged restriction gives the uniform average of restrictions of the combined size. Every final subset has the same number of intermediate subsets. Consequently the two triangular changes of basis above, with the factorial normalizations from (7), give
+\begin{equation*}
+\begin{aligned}
+ S_p(g)&=\sum_{j=0}^p\frac{(p+1-j)!}{(p+1)!}
+ \genfrac{[}{]}{0pt}{}{p+1}{p+1-j}
+ \operatorname{avg}_{|J|=j} Q_{p-j}(g_J)\\
+ &\ge\sum_{j=0}^p\frac{(p+1-j)!}{(p+1)!}
+ \genfrac{[}{]}{0pt}{}{p+1}{p+1-j}
+ \operatorname{avg}_{|J|=j} I_{p-j}(f_J).
+\end{aligned}
+\tag{8}
+\end{equation*}
+Equivalently, substitute (7) into the first line. The composition is again a linear combination of averaged lattice sums. Testing on all $g_N$ proves the identity, by the same distinct-degree argument. The second line follows from (7) on each restriction and positivity of the inverse coefficients.
+
+\par\noindent \textbf{Application to a corner cut.} Choose a height coordinate $i$, write $y$ for the remaining $p=d-1$ coordinates, and let $f(y)$ be the first height at which the column enters $K$. It is convex by its epigraph and has bounded support. Let $g(m)=\lceil f(m)\rceil$, the number of nonnegative integer heights strictly below $f(m)$. Then $S_p(g)=\#(C\cap\mathbb N^d)$, and $I_{p-j}(f_J)=|C_J|_{d-j}$ for $i\notin J$. Average (8) over the choice of $i$. Each subset of size $j$ is equally represented. With (6) we get
+\begin{equation*}
+\#(C\cap\mathbb N^d)
+\ge \frac{1}{d!}\sum_{k=1}^d\genfrac{[}{]}{0pt}{}{d}{k}
+\operatorname{avg}_{|J|=d-k} k!\,|C_J|_k
+\ge \frac{T^{\overline d}}{d!}.
+\tag{9}
+\end{equation*}
+Retaining the excess for $k=d-1$ gives, for a nonempty cut,
+\begin{equation*}
+\#(C\cap\mathbb N^d)\ge\binom{T+d-1}{d}+
+\frac{\eta\,T^{d-1}}{2(d-2)!}.
+\tag{10}
+\end{equation*}
+Here $\genfrac{[}{]}{0pt}{}{d}{d-1}=\binom d2$. Equality in Proposition B forces $\eta=0$, hence $C=\Delta_T$ by Section 3. Its lattice count is $\binom{\lceil T\rceil+d-1}{d}$, giving equality precisely for integer $T$.
+
+\section{From full layers to one dominant corner}
+
+Write $B=\prod_i[0,b_i]$ after a lattice translation and $K=\operatorname{conv}P$. A full layer perpendicular to axis $i$ is a slab $\ell_i\le x_i\le\ell_i+1$ throughout $B$, formed by occupied cubes with $i$th anchor coordinate $\ell_i$. Fix one such layer for each $i$. After removing these slabs the remaining region splits into at most $2^d$ corner boxes. Use closures, discard those of zero volume, and measure coordinates inward from the corresponding corner of $B$ by reflections and translations.
+
+In these local coordinates let $A=\prod_i[0,L_i]$ be a corner box, with $L_i=\ell_i$ or $b_i-\ell_i-1$. Each inner facet $x_i=L_i$ of $A$ is contained in $K$. Joining any point of $K\cap A$ to the point with just its $i$th coordinate increased to $L_i$ shows that $K\cap A$ is upper within $A$. Thus $(K\cap A)+O_d$ is a closed convex upper set, has the same intersection with $A$ as $K$, and contains everything in $O_d$ outside $A$. Its complement is a bounded cut $C_\alpha$ indexed by the chosen corner $\alpha$.
+
+For each $m\in C_\alpha\cap\mathbb N^d$, the cube $m+[0,1]^d$ in these coordinates lies in $A$ because $m_i<L_i$. It is missing from $P$, since otherwise its corner $m$ belongs to $K$. These missing cubes are all distinct, including across different corner boxes. With $v_\alpha=|C_\alpha|$, $T_\alpha=(d!v_\alpha)^{1/d}$, and $T=(d!V)^{1/d}$, we have
+\begin{equation*}
+\sum_\alpha v_\alpha=V,\qquad
+H\ge\sum_\alpha\#(C_\alpha\cap\mathbb N^d)
+\ge\sum_\alpha\binom{T_\alpha+d-1}{d}
+\ge\binom{T+d-1}{d}.
+\tag{11}
+\end{equation*}
+The last inequality follows termwise from $\sum_\alpha v_\alpha^{k/d}\ge V^{k/d}$ for $1\le k\le d$. Subtracting $V$ and retaining the degree $d-1$ term in $T$ gives (2). Face connectivity is unnecessary for (11).
+
+For equality examples fix integer $q\ge1$ and take $b_i\ge q+1$ for all $i$. Delete precisely the cubes with anchors $m$ satisfying $\sum_i m_i<q$. The remaining cubes are face-connected by coordinate increases to the far corner, and the far layers are full. The hull is $B\cap\{\sum_i x_i\ge q\}$. Indeed every remaining cube satisfies the inequality, and all vertices of the clipped box, including $q e_i$, belong to remaining cubes. Thus $V=q^d/d!$ and $H=\binom{q+d-1}{d}$. This gives the asserted leading coefficient in (2) as $q\to\infty$.
+
+For $V>0$ define the normalized excess, weights and exponent by
+\begin{equation*}
+\varepsilon=\frac{H-\binom{T+d-1}{d}}{T^{d-1}/(2(d-2)!)},\qquad
+u_\alpha=v_\alpha/V,\qquad r=(d-1)/d.
+\end{equation*}
+Omit zero-volume cuts. By (10) and the termwise comparison in (11),
+\begin{equation*}
+\varepsilon\ge\sum_\alpha u_\alpha^r-1+
+\sum_\alpha \eta_\alpha u_\alpha^r.
+\tag{12}
+\end{equation*}
+If $u_*$ is a maximal weight then $\sum_\alpha u_\alpha^r\ge u_*^{-1/d}$, so $u_*\ge(1+\varepsilon)^{-d}$. Thus $1-u_*\le d\varepsilon$ and $\eta_*u_*^r\le\varepsilon$. Apply Section 3 at the largest corner. Its contribution is at most $4d\,V u_*\sqrt{\eta_*}\le4d\,V\sqrt\varepsilon$ since $u_*^{1-r/2}\le1$. For $\varepsilon\le1$ this gives
+\begin{equation*}
+\big|(B\setminus K)\mathbin{\triangle}\Delta_T^{(*)}\big|
+\le 6d\,V\sqrt\varepsilon.
+\tag{13}
+\end{equation*}
+Here $\Delta_T^{(*)}$ is the full simplex in the inward orthant at this corner, even if part of it extends beyond $B$. In fact the other cuts have total volume $(1-u_*)V$, and enlarging the comparison simplex from $T_*$ to $T$ adds exactly that volume again. For $\varepsilon>1$ the bound is immediate by equal total volumes. If equality holds in (11) with $V>0$, (12) forces a single cut with $\eta=0$. Equality in the lattice bound forces integral $T$, and equality in the first step of (11) determines the entire missing cube set. The case $V=0$ gives equality in (11) exactly for the full box.
+
+\section{Applications to multiplicity and colength}
+
+This section uses the Hilbert--Samuel and graded Hilbert polynomial theorems, linear Noether normalization over an infinite field, and the standard monomial basis theorem. We include the monomial case in full. The argument is a proposed solution to the specific questions as worded in the cited versions. The algebraic reduction and the question of priority deserve independent verification.
+
+\par\noindent \textbf{Monomial projections.} Let $R=k[[x_0,\ldots,x_p]]$ with $d=p+1$, and let $I$ be a monomial ideal primary to the maximal ideal. Its Newton polyhedron is $K=\operatorname{conv}\{a_1,\ldots,a_s\}+O_d$, where $a_h$ are exponent vectors of a monomial generating set. The cut $C$ is bounded because $I$ contains a power of every variable. For $m\in\mathbb N^p$, use
+\begin{equation*}
+g(m)=\min\{t\in\mathbb N:x_0^t x_1^{m_1}\cdots x_p^{m_p}\in I\}.
+\end{equation*}
+This majorizes the real height of $K$ along $x_0$. For $J\subseteq\{1,\ldots,p\}$ the monomial basis gives $S_{p-|J|}(g_J)=\ell(R/(I+(x_i:i\in J)))$.
+
+For $n\ge1$ let $E(I^n)$ denote the exponent set of $I^n$. Then
+\begin{equation*}
+(n+s)K\cap\mathbb N^d\ \subseteq\ E(I^n)\ \subseteq\ nK\cap\mathbb N^d.
+\end{equation*}
+For the first inclusion write the given vector as a nonnegative combination of $a_h$ with coefficients summing to $n+s$, plus a vector in $O_d$. Rounding all coefficients down leaves at least $n$ copies of the generators, whose exponent sum is dominated coordinatewise by the given vector. The second inclusion follows from the definition of $K$. Thus $\ell(R/I^n)$ is bounded between the lattice counts of $nC$ and $(n+s)C$. The cut is bounded and its polyhedral boundary is null. The half-open grid cells anchored at $m/n$ with $m\in nC$ give Riemann sums converging to $|C|$. The other bound has the same limit because $(n+s)^d/n^d\to 1$. Thus $e(I)=d!\lim_n\ell(R/I^n)/n^d=d!|C|$. The same argument works for monomial ideals in the polynomial ring supported at the origin.
+
+Multiplying (7) by $d!$ proves
+\begin{equation*}
+e(I)\le\sum_{j=0}^{d-1}(-1)^j(d-j)!
+\genfrac{\{}{\}}{0pt}{}{d}{d-j}
+\operatorname{avg}_{J\subseteq\{1,\ldots,d-1\},\ |J|=j}
+\ell\big(R/(I+(x_i:i\in J))\big).
+\tag{14}
+\end{equation*}
+This is precisely \href{https://arxiv.org/pdf/2508.19893v2\#page=94}{Ma--Smirnov, Conjecture 7.3.1, p. 94}, where their $d$ is our $p$. Keeping $x_0$ out of the subsets is important. For $d=4$ the coefficients of the unaveraged sums are $24,-12,14/3,-1$, agreeing with their Remark 7.3.2. Their \href{https://arxiv.org/pdf/2508.19893v2\#page=95}{Theorem 7.3.5, pp. 95--96} gives a reduction for a mixed multiplicity conjecture. Our derivation of (14) is independent of that theorem.
+
+\par\noindent \textbf{Equality in (7) and (14).} For $p\ge1$, equality in (7) holds precisely when $g=f$ at all lattice points and
+\begin{equation*}
+f(y)=h(y_1+\cdots+y_p)
+\end{equation*}
+for a convex function $h:[0,\infty)\to[0,\infty)$ of bounded support that is affine on each unit interval with integer endpoints. Here and below ``each unit interval'' refers to $[n,n+1]$ for $n\in\mathbb N$.
+
+First, the convex combinations in the proof of (7) can give strictly positive mass to every vertex of a band at each interior point. Subtract a small positive fraction of the barycenter of all vertices and renormalize the remainder to lie in the band. For a measurable choice use the first sufficiently small dyadic fraction and the earlier simplex rule on the remainder. The symmetrization still yields exactly (7), by the polynomial argument. All lattice point weights are now positive, since the zero vertex has positive weight in the bottom band of each translated cube. Consequently equality implies $g(n)=f(n)$ at every lattice point $n$. For equality, the Jensen gap must also vanish almost everywhere in each band. At an interior point with zero gap a supporting affine function for $f$ touches every vertex, because all their coefficients are positive. Convexity forces equality with this affine function throughout the closed band, including on its boundary.
+
+If $p=1$ this suffices. For $p\ge2$, fix $i\ne j$ and in band interiors put $\psi=\partial_i f-\partial_j f$. Start inside a band at a generic point and travel in the positive $i$th direction. One can choose the point to avoid simultaneous crossings of two dividing hyperplanes, since the forbidden choices lie in a countable union of proper affine hyperplanes. Across a facet where $y_i$ is integral the gradient changes by a nonnegative multiple of $e_i$, by continuity and convexity. Across a facet where $\sum y_i$ is integral it changes by a multiple of the all-ones vector. These are the only crossings. Hence $\psi$ is nondecreasing and eventually zero by bounded support, so $\psi\le0$ on the starting band. Reversing the roles of $i,j$ proves the opposite inequality. The gradient therefore has equal components in every band interior. Each closed band has affine restriction constant on fixed-sum sections. Every segment joining two points of the same sum meets only finitely many closed bands and the restrictions agree on their intersections. This proves $f(y)=h(\sum y_i)$, and restricting to an axis gives the asserted properties of $h$. The converse follows immediately by bandwise affinity.
+
+For (14) this says that the monomials of $I$ are exactly the exponents with
+\begin{equation*}
+a_0\ge h(a_1+\cdots+a_p)
+\end{equation*}
+for such an $h$ with integral values on $\mathbb N$ and $h(0)>0$. In the converse direction the whole epigraph is recovered from its integral points. Each point on the graph is a convex combination of graph points over the integral vertices of the band containing its base point, and vertical increases are allowed in the Newton polyhedron. This proves the sufficiency for monomial ideals as well. For $p=0$ the monomial ideal inequality (14) is always an equality, whereas equality in (7) still requires agreement at the sole lattice point.
+
+\par\noindent \textbf{A normalized length inequality.} Proposition B gives
+\begin{equation*}
+\ell(R/I)\ge\#(C\cap\mathbb N^d)\ge
+\binom{e(I)^{1/d}+d-1}{d}
+\end{equation*}
+for every such monomial ideal. Membership in $I$ implies membership of the exponent in $K$, so integral closure is unnecessary. The following argument proposes the stronger normalized inequality for every Noetherian local ring $(R,\mathfrak m)$ of dimension $d\ge1$ and every $\mathfrak m$-primary ideal $I$.
+\begin{equation*}
+\boxed{\displaystyle
+\binom{(e_R(I)/e(R))^{1/d}+d-1}{d}\ \le\ \ell_R(R/I).}
+\tag{15}
+\end{equation*}
+Here $e(R)=e_R(\mathfrak m)$. For $d=1$ the monomial estimate is immediate, and the same reduction applies. The proof follows the scalar multiplicity arguments of \href{https://arxiv.org/pdf/1711.06951v2\#page=4}{Huneke--Smirnov--Validashti, proof of Theorem 3.1, pp. 4--5}. The nonlinear inequality (15) requires tracking the ratio explicitly.
+
+\begin{enumerate}
+\item Extend the residue field to an infinite field if needed by $R\to R[z]_{\mathfrak m R[z]}$. This flat local map has a field as its closed fiber. It preserves lengths of the extended finite-length modules and hence Hilbert--Samuel functions and multiplicities.
+\item Let $G=\operatorname{gr}_{\mathfrak m}R$ and $J=I^*$ be the homogeneous form ideal. Use the homogeneous maximal ideal for lengths and multiplicities in $G$. Then $\ell(G/J)=\ell(R/I)$, $e(G)=e(R)$ and $e_R(I)\le e_G(J)$. Indeed $J^n\subseteq(I^n)^*$, and passing to associated graded quotients preserves lengths. The identity of ring multiplicities follows from equality of the two maximal-ideal Hilbert functions.
+\item Take a linear Noether normalization $S=k[t_1,\ldots,t_d]\subseteq G$ over the residue field $k$ and $a=J\cap S$. The finite graded $S$-module $G$ has rank $e(G)$. To see this, choose homogeneous elements giving a basis over the fraction field, take the free submodule that they generate, and note that the torsion quotient has dimension at most $d-1$. The graded Hilbert function gives the asserted rank. For the multiplicity comparison, write $F$ for this free submodule and $U=G/F$. Reducing modulo $a^n$ gives a right exact sequence $F/a^nF\to G/a^nG\to U/a^nU\to0$. Choose $b$ with $S_+^b\subseteq a$. Since $U/a^nU$ is a quotient of $U/S_+^{bn}U$, its length is $O(n^{d-1})$. Indeed, if the degrees of homogeneous generators of $U$ are at most $c$, then $(U/S_+^{bn}U)_j=0$ for $j\ge bn+c$. Sum the graded Hilbert function of $U$ up to that cutoff. For $d=1$ the module $U$ has finite length. Hence $\ell_S(G/a^nG)\le e(G)\ell_S(S/a^n)+O(n^{d-1})$. Here $a$ is primary to $S_+$ and $G/S_+G$ is finite-dimensional graded with degree-zero part $k$, so lengths are measured by the same vector-space dimension. Explicitly, $\ell_G(G/a^nG)=\dim_k(G/a^nG)=\ell_S(G/a^nG)$ for all $n\ge1$. The rank argument does not require $G$ to be torsion-free or equidimensional. Taking leading coefficients gives $e_G(aG)\le e(G)e_S(a)$. Now $aG\subseteq J$ gives $\ell_G(G/J^n)\le\ell_G(G/a^nG)$ for every $n$, and $S/a\hookrightarrow G/J$. Combining these comparisons gives
+\begin{equation*}
+\frac{e_R(I)}{e(R)}\le e_S(a),\qquad \ell_S(S/a)\le \ell_R(R/I).
+\end{equation*}
+\item For any monomial order put $M=\operatorname{in}(a)$. Standard monomials give $\ell_S(S/M)=\ell_S(S/a)$, and $M^n\subseteq\operatorname{in}(a^n)$ gives $e_S(a)\le e_S(M)$ by comparing lengths for every $n$. Apply the monomial estimate to $M$ and use monotonicity to obtain (15).
+
+\end{enumerate}
+For $P_d(z)=z^{\overline d}$, all coefficients are nonnegative and the degree is $d$. Indeed, for $a=c^{1/d}\ge1$, each factor satisfies $az+r\le a(z+r)$ for $r\ge0$. Multiplication gives $P_d(c^{1/d}z)\le cP_d(z)$ whenever $c\ge1$ and $z\ge0$. Taking $c=e(R)$ in (15) implies $P_d(e_R(I)^{1/d})\le d!\ell_R(R/I)e(R)$, the bound posed in \href{https://arxiv.org/pdf/1711.06951v2\#page=1}{Huneke--Smirnov--Validashti, Question 1.1, p. 1}. Their \href{https://arxiv.org/pdf/1711.06951v2\#page=3}{Conjecture 2.4, p. 3} is a separate mixed multiplicity formulation. The argument for (15) uses ordinary multiplicities throughout.
+
+\par\noindent \textbf{Equality in (15) for regular rings.} If $R$ is regular, its associated graded ring is a polynomial ring. Take $S=G$. Equality forces equality in the monomial estimate for $M$. In particular $M$ contains every lattice monomial in its Newton polyhedron, since the first lattice count bound is exact. Proposition B and its equality characterization imply that the complement is an integral simplex cut. Hence $M=S_+^q$ for an integer $q\ge1$. As $a$ is homogeneous and taking its initial ideal preserves the Hilbert function, $a=S_+^q$. It follows that $I\subseteq\mathfrak m^q$, and equality of colengths gives $I=\mathfrak m^q$. If the residue field was extended, this conclusion descends by faithful flatness. Conversely the Hilbert function of a polynomial ring gives equality for each such power. In dimension one the assertion follows directly for a discrete valuation ring.
+
+\section*{References and status}
+
+\begin{itemize}
+\item Askold Khovanskii and Vladlen Timorin, \href{https://arxiv.org/abs/1308.1781}{On the theory of coconvex bodies}, for the background on complements of convex sets in cones. The present cut convention counts the apex whenever it lies outside the upper set.
+\item Sascha Kurz, \href{https://arxiv.org/abs/2612.18485}{Polyominoes with maximum convex hull: a diploma thesis and beyond}, for context on convex hulls of polycubes. The full-layer assumption in Section 5 is part of the statement here.
+\item Linquan Ma and Ilya Smirnov, \href{https://arxiv.org/abs/2508.19893v2}{Lech--Mumford constant and stability of local rings}, Section 7.3, for the alternating projection inequality and a reduction to it.
+\item Craig Huneke, Ilya Smirnov and Javid Validashti, \href{https://arxiv.org/abs/1711.06951v2}{A generalization of an inequality of Lech relating multiplicity and colength}, Questions and Conjectures 1.1 and 2.4, Theorem 3.1 and its proof, for the comparison with local multiplicities.
+
+\end{itemize}
+The conjecture numbers refer to the linked versions. Checking those formulations does not establish priority. A fuller literature comparison and independent review of (7), (14), (15) and the stability estimate are pending. No extension of (1) to arbitrary polycubes is asserted.
+\par\smallskip\noindent\textbf{Disclosure.} This draft was developed with OpenAI Codex and parallel AI agents. Qoder contributed to the search and critique through MathLab. No independent human verification, journal submission or priority claim is represented here. The accompanying Lean 4 files include the lattice bound and equality cases, the stability estimate with constant $4d$, the quadrature inequality and a formal reading of (14) for monomial ideals in power series rings. In \texttt{Main.lean}, multiplicity is the limit of $d!\,\ell(R/I^n)/n^d$ with lengths computed by \texttt{Module.length}. The sharpness example, the full-layer decomposition, the classification of equality in (14) and the general ring reduction in (15) remain paper arguments. The formal statements require independent comparison with the printed claims.
+\par\smallskip\noindent\url{https://github.com/wanli1145/polycube-hull-excess}
+\end{document}

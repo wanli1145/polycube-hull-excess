@@ -18,6 +18,8 @@ The paper **Three small convex-hull excesses of polycubes** gives geometric proo
 
 ## Sharp bounds at corners
 
+**Lean update.** The [revised proof](formal/corner-proof.pdf) includes an inscribed simplex argument. The [Lean sources and reproduction instructions](formal/) cover the sharp lattice bound with equality, quantitative stability and the alternating projection bound for monomial ideals in formal power series rings. The [precise projection statement](formal/Main.lean) uses the Hilbert–Samuel limit of actual quotient lengths. The general local ring application in (15) remains a proposed paper proof.
+
 The companion paper **Sharp lattice bounds for corner cuts and applications to multiplicity** is available as a [10-page PDF](paper/corners.pdf), [LaTeX source](paper/corners.tex) or [web text](CORNERS.md). It studies the case in which every axis has a full layer. This is automatic when all side lengths exceed $2D$. For $T=(d!(H-D))^{1/d}$ the proposed bound is
 
 $$H\ge\binom{T+d-1}{d}.$$
